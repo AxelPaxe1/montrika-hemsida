@@ -13,6 +13,11 @@ const DATA_FILE = __DIR__ . '/anmalningar/anmalningar.csv';
 
 date_default_timezone_set('Europe/Stockholm');
 
+// Visa aldrig PHP:s varningar för besökaren. En utskriven varning gör att header() nedan
+// inte kan skicka tillbaka besökaren till sidan. Felen hamnar i stället i webbhotellets logg.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 // Det engelska formuläret skickar lang=en och ska få svaret på den engelska sidan.
 define('PAGE', (isset($_POST['lang']) && $_POST['lang'] === 'en') ? 'en.html' : 'index.html');
 
@@ -55,6 +60,8 @@ if ($name === '' || $company === '' || !$consent || !filter_var($email, FILTER_V
 }
 
 // Sparar anmälan som en rad i CSV-filen. Ger true om det gick.
+// fputcsv får alltid alla fyra parametrar (avgränsare, citattecken, escape-tecken ''),
+// annars varnar nyare PHP-versioner.
 function save_csv($name, $company, $email) {
     // Skapa datamappen första gången. .htaccess i mappen hindrar att filen kan laddas ned.
     if (!is_dir(dirname(DATA_FILE)) && !@mkdir(dirname(DATA_FILE), 0700, true)) {
@@ -69,14 +76,14 @@ function save_csv($name, $company, $email) {
     if ($isNew) {
         // BOM + semikolon så att svenska Excel öppnar filen med rätt å/ä/ö och kolumner.
         fwrite($file, "\xEF\xBB\xBF");
-        fputcsv($file, ['Tid', 'Namn', 'Företag', 'E-post'], ';');
+        fputcsv($file, ['Tid', 'Namn', 'Företag', 'E-post'], ';', '"', '');
     }
     $ok = fputcsv($file, [
         date('Y-m-d H:i'),
         safe_cell($name),
         safe_cell($company),
         safe_cell($email),
-    ], ';') !== false;
+    ], ';', '"', '') !== false;
     flock($file, LOCK_UN);
     fclose($file);
     return $ok;
