@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Montrika – work tasks and labels for machine building</title>
-  <meta name="description" content="Work tasks and labels for machine building. Apply for a place in the Montrika beta programme.">
+  <title>Montrika – work tasks and labels in one place</title>
+  <meta name="description" content="Keep track of every work task and print labels straight from the task. Apply for a place in the Montrika beta programme.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=7">
   <link rel="alternate" hreflang="sv" href="https://montrika.se/">
@@ -26,25 +26,25 @@
 
   <main>
     <section class="hero">
-      <!-- Bakgrundsbild: förenklad bild av Montrikas översikt. Maskinerna är påhittade. -->
+      <!-- Bakgrundsbild: förenklad bild av Montrikas översikt. Uppgifterna är påhittade. -->
       <div class="hero-visual" aria-hidden="true">
         <div class="mock">
           <div class="mock-bar"><img src="logo.svg" alt="">Montrika · Overview</div>
           <div class="mock-body">
-            <div class="mock-title">Machine type A <span>4 machines</span></div>
-            <div class="row">Machine 01<div class="bar"><div class="done" style="width:88%"></div><div class="prog" style="width:8%"></div></div><span class="pct">88 %</span></div>
-            <div class="row">Machine 02<div class="bar"><div class="done" style="width:61%"></div><div class="prog" style="width:14%"></div></div><span class="pct">61 %</span></div>
-            <div class="row">Machine 03<div class="bar"><div class="done" style="width:34%"></div><div class="prog" style="width:20%"></div></div><span class="pct">34 %</span></div>
-            <div class="row">Machine 04<div class="bar"><div class="done" style="width:9%"></div><div class="prog" style="width:12%"></div></div><span class="pct">9 %</span></div>
-            <div class="alert"><b>Blocked</b> · Machine 02 · Waiting for delivery</div>
+            <div class="mock-title">Project A <span>4 tasks</span></div>
+            <div class="row">Task 01<div class="bar"><div class="done" style="width:88%"></div><div class="prog" style="width:8%"></div></div><span class="pct">88 %</span></div>
+            <div class="row">Task 02<div class="bar"><div class="done" style="width:61%"></div><div class="prog" style="width:14%"></div></div><span class="pct">61 %</span></div>
+            <div class="row">Task 03<div class="bar"><div class="done" style="width:34%"></div><div class="prog" style="width:20%"></div></div><span class="pct">34 %</span></div>
+            <div class="row">Task 04<div class="bar"><div class="done" style="width:9%"></div><div class="prog" style="width:12%"></div></div><span class="pct">9 %</span></div>
+            <div class="alert"><b>Blocked</b> · Task 02 · Waiting for delivery</div>
           </div>
         </div>
       </div>
       <div class="wrap">
         <div class="hero-text">
           <span class="eyebrow">The beta programme is open</span>
-          <h1>Work tasks and labels for machine building</h1>
-          <p>Montrika shows who is doing what on every machine and prints the labels straight from the task.</p>
+          <h1>Keep track of every work task</h1>
+          <p>Montrika shows who is doing what in every work task and prints the labels straight from the task.</p>
           <div class="buttons">
             <a class="btn" href="#beta">Apply for beta</a>
             <a class="btn outline" href="#produkt">See the product</a>
@@ -56,13 +56,13 @@
     <section id="produkt" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>All work on the machine in one place</h2>
-          <p>The supervisor, the assemblers and the label printer work from the same list.</p>
+          <h2>All work tasks in one place</h2>
+          <p>The supervisor, the team and the label printer work from the same list.</p>
         </div>
         <div class="cards">
           <div class="card">
             <div class="card-img" aria-hidden="true">
-              <!-- Översikten: fönster med maskinträd till vänster och framsteg per maskin -->
+              <!-- Översikten: fönster med uppgiftsträd till vänster och framsteg per arbetsuppgift -->
               <svg viewBox="0 0 400 250" font-family="Arial, sans-serif">
                 <rect x="40" y="30" width="320" height="190" fill="#151515" stroke="#333"/>
                 <rect x="40" y="30" width="320" height="22" fill="#1c1c1c" stroke="#333"/>
@@ -76,7 +76,7 @@
                 <rect x="50" y="132" width="48" height="5" fill="#3a3a3a"/>
                 <rect x="58" y="146" width="34" height="5" fill="#3a3a3a"/>
                 <g font-size="10" fill="#bbb">
-                  <text x="132" y="76">Machine 01</text><text x="132" y="104">Machine 02</text><text x="132" y="132">Machine 03</text><text x="132" y="160">Machine 04</text>
+                  <text x="132" y="76">Task 01</text><text x="132" y="104">Task 02</text><text x="132" y="132">Task 03</text><text x="132" y="160">Task 04</text>
                 </g>
                 <g>
                   <rect x="196" y="71" width="118" height="5" fill="#262626"/><rect x="196" y="71" width="102" height="5" fill="#3fb950"/><rect x="298" y="71" width="9" height="5" fill="#ffc400"/>
@@ -91,12 +91,12 @@
                 <rect x="132" y="180" width="216" height="24" fill="#2a1515"/>
                 <rect x="132" y="180" width="3" height="24" fill="#f85149"/>
                 <text x="144" y="195" font-size="9" font-weight="700" fill="#f85149">BLOCKED</text>
-                <text x="190" y="195" font-size="9" fill="#ccc">Machine 02 · waiting for delivery</text>
+                <text x="206" y="195" font-size="9" fill="#ccc">Task 02 · waiting for delivery</text>
               </svg>
             </div>
             <div class="card-body">
               <span class="tag">Overview</span>
-              <h3>The status of every machine</h3>
+              <h3>The status of every work task</h3>
               <p>See who is doing what and which tasks are stuck, and why.</p>
             </div>
           </div>
@@ -131,7 +131,7 @@
             <div class="card-body">
               <span class="tag">Montrika Go</span>
               <h3>Report from your phone</h3>
-              <p>Assemblers log work and stoppages at the machine. Without a network, everything is saved and sent later.</p>
+              <p>The team logs work and stoppages directly in the work task. Without a network, everything is saved and sent later.</p>
             </div>
           </div>
 
