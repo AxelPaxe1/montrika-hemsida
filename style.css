@@ -88,6 +88,9 @@ h1, h2, h3 { color: var(--text); font-weight: 700; line-height: 1.15; }
 
 /* Illustrationerna är inline-SVG och fyller sin ruta */
 .card-img svg { width: 100%; height: 100%; }
+/* Raden under korten om etiketter (en bonus, inte huvudsaken) */
+.bonus { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 15px; }
+.bonus b { color: var(--accent); }
 .split-img svg { width: 88%; max-width: 560px; }
 
 /* Delad sektion: bild till vänster, text till höger, kant i kant */

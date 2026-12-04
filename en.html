@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Montrika – work tasks and labels in one place</title>
-  <meta name="description" content="Keep track of every work task and print labels straight from the task. Apply for a place in the Montrika beta programme.">
+  <title>Montrika – keep track of every work task</title>
+  <meta name="description" content="See who is doing what, how far the work has come and what is stuck. Apply for a place in the Montrika beta programme.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=7">
   <link rel="alternate" hreflang="sv" href="https://montrika.se/">
@@ -44,7 +44,7 @@
         <div class="hero-text">
           <span class="eyebrow">The beta programme is open</span>
           <h1>Keep track of every work task</h1>
-          <p>Montrika shows who is doing what in every work task and prints the labels straight from the task.</p>
+          <p>Montrika shows who is doing what, how far every work task has come and what is stuck.</p>
           <div class="buttons">
             <a class="btn" href="#beta">Apply for beta</a>
             <a class="btn outline" href="#produkt">See the product</a>
@@ -57,7 +57,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>All work tasks in one place</h2>
-          <p>The supervisor, the team and the label printer work from the same list.</p>
+          <p>The supervisor and the team work from the same list, on the computer or on the phone.</p>
         </div>
         <div class="cards">
           <div class="card">
@@ -137,37 +137,45 @@
 
           <div class="card">
             <div class="card-img" aria-hidden="true">
-              <!-- Etiketter: uppgiften med en utskriftsknapp, skrivaren och remsan som kommer ut -->
+              <!-- Logg: dagens arbete rad för rad, med tid, namn, uppgift och status. Namnen är påhittade. -->
               <svg viewBox="0 0 400 250" font-family="Arial, sans-serif">
-                <rect x="30" y="52" width="150" height="124" fill="#151515" stroke="#333"/>
-                <text x="44" y="72" font-size="8" fill="#888">WORK TASK</text>
-                <rect x="44" y="82" width="104" height="7" fill="#ddd"/>
-                <rect x="44" y="98" width="88" height="5" fill="#3a3a3a"/>
-                <rect x="44" y="108" width="70" height="5" fill="#3a3a3a"/>
-                <rect x="44" y="140" width="84" height="22" fill="#ffc400"/>
-                <text x="86" y="155" font-size="9" font-weight="700" fill="#000" text-anchor="middle">Print</text>
-                <path d="M132 151 H 200" stroke="#555" stroke-dasharray="4 4"/>
-                <path d="M196 146 l6 5 -6 5" stroke="#555" fill="none"/>
-                <rect x="210" y="56" width="140" height="80" fill="#222" stroke="#444" stroke-width="2"/>
-                <rect x="224" y="70" width="48" height="18" fill="#0d0d0d"/>
-                <rect x="230" y="77" width="24" height="4" fill="#3fb950"/>
-                <circle cx="330" cy="79" r="5" fill="#333" stroke="#555"/>
-                <rect x="224" y="100" width="112" height="4" fill="#2d2d2d"/>
-                <rect x="236" y="134" width="88" height="8" fill="#111"/>
-                <rect x="242" y="138" width="76" height="92" fill="#f2f2f2"/>
-                <g stroke="#999" stroke-dasharray="3 3"><line x1="242" y1="168" x2="318" y2="168"/><line x1="242" y1="198" x2="318" y2="198"/></g>
-                <g font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#000" text-anchor="middle">
-                  <text x="280" y="158">X1-K12</text><text x="280" y="188">X1-K13</text><text x="280" y="218">X1-K14</text>
-                </g>
+                <rect x="40" y="34" width="320" height="182" fill="#151515" stroke="#333"/>
+                <text x="56" y="56" font-size="8" fill="#888">LOG · TODAY</text>
+                <rect x="56" y="68" width="288" height="28" fill="#1d1d1d"/>
+                <text x="66" y="86" font-size="9" font-family="Consolas, monospace" fill="#888">07:42</text>
+                <text x="112" y="86" font-size="9" fill="#ddd">Anna</text>
+                <text x="162" y="86" font-size="9" fill="#aaa">Task 01</text>
+                <rect x="262" y="75" width="72" height="14" fill="#3fb950"/>
+                <text x="298" y="85" font-size="8" font-weight="700" fill="#000" text-anchor="middle">Done</text>
+                <rect x="56" y="104" width="288" height="28" fill="#1d1d1d"/>
+                <text x="66" y="122" font-size="9" font-family="Consolas, monospace" fill="#888">08:15</text>
+                <text x="112" y="122" font-size="9" fill="#ddd">Johan</text>
+                <text x="162" y="122" font-size="9" fill="#aaa">Task 03</text>
+                <rect x="262" y="111" width="72" height="14" fill="#ffc400"/>
+                <text x="298" y="121" font-size="8" font-weight="700" fill="#000" text-anchor="middle">In progress</text>
+                <rect x="56" y="140" width="288" height="28" fill="#1d1d1d"/>
+                <text x="66" y="158" font-size="9" font-family="Consolas, monospace" fill="#888">09:03</text>
+                <text x="112" y="158" font-size="9" fill="#ddd">Sara</text>
+                <text x="162" y="158" font-size="9" fill="#aaa">Task 02</text>
+                <rect x="262" y="147" width="72" height="14" fill="#f85149"/>
+                <text x="298" y="157" font-size="8" font-weight="700" fill="#000" text-anchor="middle">Blocked</text>
+                <rect x="56" y="176" width="288" height="28" fill="#1d1d1d"/>
+                <text x="66" y="194" font-size="9" font-family="Consolas, monospace" fill="#888">10:28</text>
+                <text x="112" y="194" font-size="9" fill="#ddd">Anna</text>
+                <text x="162" y="194" font-size="9" fill="#aaa">Task 04</text>
+                <rect x="262" y="183" width="72" height="14" fill="#3fb950"/>
+                <text x="298" y="193" font-size="8" font-weight="700" fill="#000" text-anchor="middle">Done</text>
               </svg>
             </div>
             <div class="card-body">
-              <span class="tag">Labels</span>
-              <h3>Print straight from the task</h3>
-              <p>Labels belong to the task and print with a single click.</p>
+              <span class="tag">Log</span>
+              <h3>Who did what, and when</h3>
+              <p>Everything reported is saved with name and time, so the supervisor can follow the work day by day.</p>
             </div>
           </div>
         </div>
+        <!-- Etiketter är en bonus, inte huvudsaken -->
+        <p class="bonus"><b>Bonus:</b> if the work needs marking, Montrika can also print labels straight from the work task.</p>
       </div>
     </section>
 
@@ -275,7 +283,7 @@
       <div class="foot-cols">
         <div>
           <h4>Product</h4>
-          <ul><li><a href="#produkt">Overview</a></li><li><a href="#produkt">Montrika Go</a></li><li><a href="#produkt">Labels</a></li><li><a href="#drift">On-premises</a></li></ul>
+          <ul><li><a href="#produkt">Overview</a></li><li><a href="#produkt">Montrika Go</a></li><li><a href="#produkt">Log</a></li><li><a href="#drift">On-premises</a></li></ul>
         </div>
         <div>
           <h4>Beta programme</h4>
