@@ -89,18 +89,109 @@ function save_csv($name, $company, $email) {
     return $ok;
 }
 
-// Mejlar anmälan till NOTIFY_TO. Ger true om webbhotellet tog emot mejlet för leverans.
+// ---- Mejl via Simplys SMTP-server ----
+// Simply rekommenderar att skript skickar mejl genom att logga in på websmtp.simply.com
+// (port 587, STARTTLS) med en riktig e-postlåda, inte med PHP:s mail(). Inloggningen sker
+// med MAIL_FROM och lösenordet till den lådan.
+const SMTP_HOST = 'websmtp.simply.com';
+const SMTP_PORT = 587;
+
+// Lösenordet får ALDRIG ligga i git (repot är offentligt). Det läses från en egen fil på
+// webbhotellet som du skapar själv. Första filen som finns används:
+//  1. montrika_smtp.php i mappen OVANFÖR public_html (bäst: kan aldrig nås från webben och
+//     skrivs inte över när du importerar från Git)
+//  2. anmalningar/smtp.php (reserv om du inte kommer åt mappen ovanför; .htaccess skyddar den)
+// Filen ska innehålla:  <?php return ['password' => 'lösenordet till info@montrika.se'];
+function smtp_settings() {
+    $files = [dirname(__DIR__) . '/montrika_smtp.php', __DIR__ . '/anmalningar/smtp.php'];
+    foreach ($files as $file) {
+        if (is_file($file)) {
+            $settings = include $file;
+            if (is_array($settings) && !empty($settings['password'])) {
+                return $settings;
+            }
+        }
+    }
+    return null;
+}
+
+// Läser ett svar från servern (kan vara flera rader) och kontrollerar att koden är den väntade.
+// Varje svar börjar med en tresiffrig kod; "250-" betyder att fler rader följer, "250 " är sista.
+function smtp_expect($conn, $code) {
+    $reply = '';
+    while (($line = fgets($conn, 1000)) !== false) {
+        $reply .= $line;
+        if (strlen($line) < 4 || $line[3] === ' ') {
+            break;
+        }
+    }
+    if (substr($reply, 0, 3) !== (string) $code) {
+        throw new Exception('SMTP väntade ' . $code . ', fick: ' . trim($reply));
+    }
+}
+
+// Skickar ett kommando och kontrollerar svaret.
+function smtp_send($conn, $command, $code) {
+    fwrite($conn, $command . "\r\n");
+    smtp_expect($conn, $code);
+}
+
+// Mejlar anmälan till NOTIFY_TO. Ger true om SMTP-servern tog emot mejlet.
 function send_mail($name, $company, $email) {
-    $body = "Ny anmälan till Montrikas betatest\n\n"
-        . "Namn: $name\nFöretag: $company\nE-post: $email\n";
-    // Svar går direkt till den som anmälde sig. $email är kontrollerad ovan och kan inte innehålla radbrytningar.
-    $headers = "From: Montrika <" . MAIL_FROM . ">\r\n"
-        . "Reply-To: $email\r\n"
-        . "MIME-Version: 1.0\r\n"
-        . "Content-Type: text/plain; charset=UTF-8";
+    $settings = smtp_settings();
+    if ($settings === null) {
+        error_log('anmal.php: hittar ingen fil med SMTP-lösenordet, inget mejl skickat');
+        return false;
+    }
+    $host = isset($settings['host']) ? $settings['host'] : SMTP_HOST;
+    $port = isset($settings['port']) ? $settings['port'] : SMTP_PORT;
+
     $subject = '=?UTF-8?B?' . base64_encode('Ny betaanmälan: ' . $company) . '?=';
-    // -f sätter kuvertavsändaren, så att studsar och spamfilter ser en adress på den egna domänen.
-    return @mail(NOTIFY_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
+    $body = "Ny anmälan till Montrikas betatest\r\n\r\n"
+        . "Namn: $name\r\nFöretag: $company\r\nE-post: $email\r\n";
+    // Svar går direkt till den som anmälde sig. $email är kontrollerad ovan och kan inte innehålla radbrytningar.
+    $message = 'Date: ' . date('r') . "\r\n"
+        . 'From: Montrika <' . MAIL_FROM . ">\r\n"
+        . 'To: <' . NOTIFY_TO . ">\r\n"
+        . "Reply-To: $email\r\n"
+        . "Subject: $subject\r\n"
+        . "MIME-Version: 1.0\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: 8bit\r\n"
+        . "\r\n"
+        . $body;
+    // En rad som börjar med punkt skulle avsluta mejlet i förtid: SMTP kräver en extra punkt.
+    $message = preg_replace('/^\./m', '..', $message);
+
+    $conn = @stream_socket_client("tcp://$host:$port", $errno, $errstr, 15);
+    if ($conn === false) {
+        error_log("anmal.php: kunde inte ansluta till $host:$port ($errstr)");
+        return false;
+    }
+    stream_set_timeout($conn, 15);
+    try {
+        smtp_expect($conn, 220);                       // servern hälsar
+        smtp_send($conn, 'EHLO montrika.se', 250);
+        smtp_send($conn, 'STARTTLS', 220);             // byt till krypterad förbindelse
+        if (!stream_socket_enable_crypto($conn, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+            throw new Exception('STARTTLS misslyckades');
+        }
+        smtp_send($conn, 'EHLO montrika.se', 250);     // hälsa igen, nu krypterat
+        smtp_send($conn, 'AUTH LOGIN', 334);           // logga in: användarnamn och lösenord i base64
+        smtp_send($conn, base64_encode(MAIL_FROM), 334);
+        smtp_send($conn, base64_encode($settings['password']), 235);
+        smtp_send($conn, 'MAIL FROM:<' . MAIL_FROM . '>', 250);
+        smtp_send($conn, 'RCPT TO:<' . NOTIFY_TO . '>', 250);
+        smtp_send($conn, 'DATA', 354);
+        smtp_send($conn, $message . "\r\n.", 250);     // en ensam punkt avslutar mejlet
+        fwrite($conn, "QUIT\r\n");                   // mejlet är redan mottaget, svaret spelar ingen roll
+        fclose($conn);
+        return true;
+    } catch (Exception $e) {
+        error_log('anmal.php: ' . $e->getMessage());
+        fclose($conn);
+        return false;
+    }
 }
 
 $saved = save_csv($name, $company, $email);
