@@ -203,3 +203,17 @@ form.narrow { max-width: 460px; }
   .account-forms, .edit-form { grid-template-columns: 1fr; }
   .accounts th:nth-child(n+5), .accounts td:nth-child(n+5) { display: none; }
 }
+
+/* Manualen (manual.php): innehåll överst, sedan ett avsnitt per steg med frågor som fälls ut */
+.manual-toc { margin: 24px 0 0; padding-left: 22px; columns: 2; column-gap: 40px; }
+.manual-toc a { color: #fff; }
+.manual-step h2 { padding-top: 8px; border-top: 2px solid var(--accent); }
+.manual-step details { border-bottom: 1px solid #262626; }
+.manual-step summary { cursor: pointer; padding: 14px 0; color: #fff; font-weight: 700; }
+.manual-step summary:hover { color: var(--accent); }
+.manual-answer { padding: 0 0 18px; }
+.manual-answer p + p, .manual-answer ul + p, .manual-answer ol + p { margin-top: 10px; }
+.manual-answer code { font-family: var(--mono); color: var(--accent); }
+@media (max-width: 800px) {
+  .manual-toc { columns: 1; }
+}

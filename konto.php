@@ -155,6 +155,9 @@ if ($account) {
     }
     echo '</table>';
 
+    echo '<h2>' . tr('Manual', 'Manual') . '</h2><p>' . tr('Hur man gör allt i Montrika, steg för steg.', 'How to do everything in Montrika, step by step.')
+        . '</p><p><a class="btn outline" href="manual.php' . ($EN ? '?lang=en' : '') . '">' . tr('Öppna manualen', 'Open the manual') . '</a></p>';
+
     echo '<h2>' . tr('Ladda ned Montrika', 'Download Montrika') . '</h2>';
     $url = setting('download_url');
     if ($url !== '') {
