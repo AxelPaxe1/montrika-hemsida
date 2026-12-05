@@ -314,7 +314,7 @@ function page_start($title, $en = false) {
     echo '<!doctype html><html lang="' . ($en ? 'en' : 'sv') . '"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
         . '<title>' . h($title) . ' – Montrika</title><link rel="icon" href="logo.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="style.css?v=9"></head><body>'
+        . '<link rel="stylesheet" href="style.css?v=10"></head><body>'
         . '<header class="nav"><div class="wrap"><a class="logo" href="' . $home . '"><img src="logo.svg" alt="">MONTRIKA</a></div></header>'
         . '<main class="doc account">';
 }

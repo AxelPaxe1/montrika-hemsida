@@ -204,16 +204,27 @@ form.narrow { max-width: 460px; }
   .accounts th:nth-child(n+5), .accounts td:nth-child(n+5) { display: none; }
 }
 
-/* Manualen (manual.php): innehåll överst, sedan ett avsnitt per steg med frågor som fälls ut */
-.manual-toc { margin: 24px 0 0; padding-left: 22px; columns: 2; column-gap: 40px; }
-.manual-toc a { color: #fff; }
-.manual-step h2 { padding-top: 8px; border-top: 2px solid var(--accent); }
-.manual-step details { border-bottom: 1px solid #262626; }
-.manual-step summary { cursor: pointer; padding: 14px 0; color: #fff; font-weight: 700; }
-.manual-step summary:hover { color: var(--accent); }
+/* Manualen (manual.php): två delar. Del 1 = numrerade steg (alltid synliga), Del 2 = frågor som fälls ut. */
+.manual-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.manual-parts a { display: block; padding: 22px 24px; border: 1px solid var(--line); background: var(--panel-2); color: var(--body); text-decoration: none; }
+.manual-parts a:hover { border-color: var(--accent); }
+.manual-parts span { display: block; color: var(--accent); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.manual-parts b { display: block; margin: 6px 0 8px; color: #fff; font-size: 24px; }
+h2.manual-part { margin-top: 64px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 32px; }
+.manual-steps { list-style: none; counter-reset: steg; padding: 0; margin: 24px 0 0; }
+.manual-steps > li { counter-increment: steg; position: relative; padding: 4px 0 28px 44px; margin-left: 20px; border-left: 2px solid var(--line); }
+.manual-steps > li:last-child { border-left-color: transparent; }
+.manual-steps > li::before { content: counter(steg); position: absolute; left: -21px; top: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #000; font-weight: 700; font-size: 18px; }
+.manual-steps h3 { font-size: 20px; margin: 6px 0 10px; }
+.manual-steps ol, .manual-steps ul { margin-top: 8px; }
+.manual-steps p + p, .manual-steps ol + p, .manual-steps ul + p, .manual-steps p + ul { margin-top: 10px; }
+.manual-group h3 { margin: 36px 0 4px; font-size: 20px; color: var(--accent); }
+.manual-group details { border-bottom: 1px solid #262626; }
+.manual-group summary { cursor: pointer; padding: 14px 0; color: #fff; font-weight: 700; }
+.manual-group summary:hover { color: var(--accent); }
 .manual-answer { padding: 0 0 18px; }
 .manual-answer p + p, .manual-answer ul + p, .manual-answer ol + p { margin-top: 10px; }
-.manual-answer code { font-family: var(--mono); color: var(--accent); }
+.manual-steps code, .manual-answer code { font-family: var(--mono); color: var(--accent); }
 @media (max-width: 800px) {
-  .manual-toc { columns: 1; }
+  .manual-parts { grid-template-columns: 1fr; }
 }
