@@ -170,3 +170,36 @@ footer { background: var(--panel); margin-top: 96px; font-size: 14px; color: var
   form, .done-msg { padding: 28px 20px; }
   .doc { padding: 56px 20px 0; }
 }
+
+/* --- Kontosidor (konto.php, admin.php) --------------------------------------------------- */
+.account { max-width: 1000px; padding-bottom: 80px; }
+.account h1 { margin-bottom: 28px; }
+.account p, .account li { color: var(--body); }
+.account-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+form.inline { background: none; padding: 0; margin-top: 36px; }
+form.inline .btn { width: auto; }
+form.narrow { max-width: 460px; }
+.facts { border-collapse: collapse; width: 100%; max-width: 620px; }
+.facts th, .facts td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid #262626; font-weight: 400; }
+.facts th { color: var(--muted); width: 220px; }
+.facts td { color: #fff; }
+.notice.ok { border-left-color: var(--accent); background: #1f1c0d; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.admin-head form.inline { margin: 0; }
+.accounts { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 20px; }
+.accounts th { text-align: left; color: var(--muted); font-weight: 700; padding: 10px 12px 10px 0; border-bottom: 2px solid #333; }
+.accounts td { padding: 12px 12px 4px 0; vertical-align: top; color: #ddd; }
+.accounts a { color: #fff; }
+.accounts tr.edit td { padding: 0 0 12px; border-bottom: 1px solid #262626; }
+.accounts summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 700; }
+.accounts .st-trial td:nth-child(3) { color: var(--accent); }
+.accounts .st-licensed td:nth-child(3) { color: #3fb950; }
+.accounts .st-trial_expired td:nth-child(3), .accounts .st-license_expired td:nth-child(3) { color: #f85149; }
+.edit-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; padding: 20px; margin-top: 10px; }
+.edit-form .wide, .edit-form .consent { grid-column: 1 / -1; }
+.edit-form .btn { width: auto; }
+.field textarea { width: 100%; padding: 10px 14px; font: inherit; color: #fff; background: #000; border: 1px solid #555; border-radius: 0; }
+@media (max-width: 800px) {
+  .account-forms, .edit-form { grid-template-columns: 1fr; }
+  .accounts th:nth-child(n+5), .accounts td:nth-child(n+5) { display: none; }
+}

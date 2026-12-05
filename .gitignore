@@ -3,3 +3,5 @@ anmalningar/*.csv
 # Lösenordet till mejlet (skapas bara på webbhotellet, ska aldrig i git)
 anmalningar/smtp.php
 montrika_smtp.php
+# Kundkontona (skapas ovanför public_html, men för säkerhets skull)
+montrika_data/

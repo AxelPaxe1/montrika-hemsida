@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Montrika – håll koll på varje arbetsuppgift</title>
-  <meta name="description" content="Se vem som gör vad, hur långt arbetet har kommit och vad som står still. Ansök om en plats i Montrikas betaprogram.">
+  <meta name="description" content="Se vem som gör vad, hur långt arbetet har kommit och vad som står still. Prova gratis i 60 dagar.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="alternate" hreflang="en" href="https://montrika.se/en.html">
 </head>
 <body>
@@ -16,11 +16,11 @@
       <nav class="nav-links">
         <a href="#produkt">Produkt</a>
         <a href="#drift">Drift</a>
-        <a href="#beta">Betaprogram</a>
+        <a href="#beta">Prova gratis</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <a class="lang right" href="en.html" hreflang="en"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.3 5.2 8S6 3.5 8 1.5z"/></svg>English</a>
-      <a class="link" href="#beta">Ansök om beta</a>
+      <a class="link" href="konto.php">Logga in</a>
     </div>
   </header>
 
@@ -42,11 +42,11 @@
       </div>
       <div class="wrap">
         <div class="hero-text">
-          <span class="eyebrow">Betaprogrammet är öppet</span>
+          <span class="eyebrow">60 dagar gratis</span>
           <h1>Håll koll på varje arbetsuppgift</h1>
           <p>Montrika visar vem som gör vad, hur långt varje arbetsuppgift har kommit och vad som står still.</p>
           <div class="buttons">
-            <a class="btn" href="#beta">Ansök om beta</a>
+            <a class="btn" href="#beta">Prova gratis</a>
             <a class="btn outline" href="#produkt">Se produkten</a>
           </div>
         </div>
@@ -226,34 +226,39 @@
     <section id="beta" class="section beta">
       <div class="wrap">
         <div class="intro">
-          <span class="eyebrow">Betaprogram</span>
+          <span class="eyebrow">Prova gratis</span>
           <h2>Testa Montrika i er produktion</h2>
-          <p>Vi tar in ett fåtal företag och arbetar nära er under hela testperioden.</p>
+          <p>Skapa ett konto, installera Montrika på er egen server och använd allt i 60 dagar. Ni betalar först när ni bestämt er för att fortsätta.</p>
           <div class="steps">
-            <div><span>01</span><b>Ansök</b></div>
-            <div><span>02</span><b>Vi ringer upp</b></div>
-            <div><span>03</span><b>Vi installerar</b></div>
+            <div><span>01</span><b>Skapa konto</b></div>
+            <div><span>02</span><b>Installera</b></div>
+            <div><span>03</span><b>60 dagar gratis</b></div>
           </div>
         </div>
 
         <div id="ansok">
-          <form id="form" action="anmal.php" method="post">
-            <h3>Ansök om beta</h3>
-            <div id="error" class="notice" hidden>Ansökan kunde inte skickas. Försök igen eller mejla <a href="mailto:info@montrika.se">info@montrika.se</a>.</div>
-            <div class="field">
-              <label for="name">Namn</label>
-              <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
-            </div>
+          <!-- Skickas till konto.php, som skapar kontot och visar Mitt konto (eller felet, med det ifyllda kvar) -->
+          <form id="form" action="konto.php" method="post">
+            <input type="hidden" name="action" value="register">
+            <h3>Skapa konto</h3>
             <div class="field">
               <label for="company">Företag</label>
               <input type="text" id="company" name="company" required maxlength="100" autocomplete="organization">
             </div>
             <div class="field">
+              <label for="name">Namn</label>
+              <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+            </div>
+            <div class="field">
               <label for="email">E-post</label>
               <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
             </div>
+            <div class="field">
+              <label for="password">Lösenord (minst 10 tecken)</label>
+              <input type="password" id="password" name="password" required minlength="10" maxlength="200" autocomplete="new-password">
+            </div>
 
-            <!-- Fälla för robotar (se .trap i stilen). Fylls den i sparas inget. -->
+            <!-- Fälla för robotar (se .trap i stilen). Fylls den i skapas inget konto. -->
             <div class="trap" aria-hidden="true">
               <label for="website">Lämna tomt</label>
               <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
@@ -261,17 +266,12 @@
 
             <label class="consent">
               <input type="checkbox" name="consent" value="1" required>
-              <span>Montrika får spara uppgifterna för att kontakta mig om betan.</span>
+              <span>Montrika får spara uppgifterna för mitt konto.</span>
             </label>
 
-            <button class="btn" type="submit">Skicka ansökan</button>
-            <p class="privacy">Vi använder uppgifterna bara för att kontakta dig om betan. <a href="integritet.html">Integritetspolicy</a></p>
+            <button class="btn" type="submit">Skapa konto</button>
+            <p class="privacy">Har du redan ett konto? <a href="konto.php">Logga in</a> · <a href="integritet.html">Integritetspolicy</a></p>
           </form>
-
-          <div id="done" class="done-msg" hidden>
-            <h3>Tack för din ansökan</h3>
-            <p>Vi hör av oss via e-post.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -285,8 +285,8 @@
           <ul><li><a href="#produkt">Överblick</a></li><li><a href="#produkt">Montrika Go</a></li><li><a href="#produkt">Logg</a></li><li><a href="#drift">Lokal drift</a></li></ul>
         </div>
         <div>
-          <h4>Betaprogram</h4>
-          <ul><li><a href="#beta">Ansök om beta</a></li></ul>
+          <h4>Konto</h4>
+          <ul><li><a href="#beta">Skapa konto</a></li><li><a href="konto.php">Logga in</a></li></ul>
         </div>
         <div>
           <h4>Kontakt</h4>
@@ -303,7 +303,7 @@
         <a href="en.html" hreflang="en">English</a>
         <div class="legal">
           <a href="integritet.html">Integritetspolicy</a>
-          <span>Inga kakor</span>
+          <span>Inga spårningskakor</span>
           <a href="mailto:info@montrika.se">Kontakt</a>
         </div>
         <span class="copy">Copyright © <span id="year">2026</span> Montrika</span>
@@ -311,16 +311,6 @@
     </div>
   </footer>
 
-  <script>
-    // anmal.php skickar tillbaka hit med ?ok=1 eller ?fel=1.
-    var params = new URLSearchParams(location.search);
-    if (params.has("ok")) {
-      document.getElementById("form").hidden = true;
-      document.getElementById("done").hidden = false;
-    } else if (params.has("fel")) {
-      document.getElementById("error").hidden = false;
-    }
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="sida.js?v=2"></script>
 </body>
 </html>

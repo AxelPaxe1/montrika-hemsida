@@ -1,0 +1,21 @@
+# Säkerhetsinställningar för montrika.se (Apache på Simply.com). Laddas upp till public_html tillsammans med sidorna.
+
+# Visa aldrig en lista över filerna i en mapp
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Bara skript, bilder och stilar från webbplatsen själv; formuläret skickas bara hit; sidan visas inte inuti andra sidor
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Webbläsaren använder bara https i ett år framåt (skickas bara över https)
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Skicka alla till https. AKTIVERA FÖRST NÄR CERTIFIKATET FUNGERAR (Let's Encrypt i Simplys kontrollpanel, och
+# https://montrika.se visar sidan utan varning). Ta då bort # framför de tre raderna. Före det blir sidan oåtkomlig.
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
