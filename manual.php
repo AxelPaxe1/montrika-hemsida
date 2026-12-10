@@ -123,6 +123,9 @@ $USE = [
     ['Hur hittar jag runt i admin?', 'How do I find my way around admin?',
      '<p>Admin fungerar som utforskaren i Windows: projekt och mallar, sedan mappar, sedan arbetsuppgifter. Dubbelklicka för att öppna, ← eller Backspace för att gå upp, högerklicka för <b>Egenskaper</b>, <b>Byt namn</b>, <b>Kopiera</b>, <b>Klistra in</b> och <b>Ta bort</b>. Varje projekt, mapp och uppgift visar hur långt arbetet har kommit.</p>',
      '<p>Admin works like File Explorer in Windows: projects and templates, then folders, then work tasks. Double-click to open, ← or Backspace to go up, right-click for <b>Properties</b>, <b>Change name</b>, <b>Copy</b>, <b>Paste</b> and <b>Delete</b>. Each project, folder and task shows how far the work has come.</p>'],
+    ['Var ser jag vem som gjort vad?', 'Where do I see who did what?',
+     '<p>Välj <b>Logg</b> överst i admin. Där syns allt arbete dag för dag, med tid, namn och status. Loggen finns bara i admin, inte på laptopen.</p>',
+     '<p>Choose <b>Log</b> at the top of admin. It shows all work day by day, with time, name and status. The log is only in admin, not on the laptop.</p>'],
     ['Hur fungerar mallar?', 'How do templates work?',
      '<p>Ändrar du mallen ändras alla projekt som skapats från den: nya uppgifter läggs till, ändrade ändras och borttagna tas bort. Status och kommentarer i projekten rörs aldrig. Det du ändrar direkt i ett projekt förs inte tillbaka till mallen.</p>'
      . '<p>Ett projekt kan sparas som mall: högerklicka och välj <b>Spara som mall</b>.</p>',
@@ -157,14 +160,12 @@ $USE = [
      '<ul><li><b>Översikten</b>: hur långt varje projekt har kommit, och en röd ruta med det som är blockerat och varför.</li>'
      . '<li><b>Sök i arbetsuppgifter</b>: skriv ett ord, så visas uppgifterna där det finns i namnet, instruktionerna eller etiketterna.</li>'
      . '<li><b>Projektet</b>: mapparna och arbetsuppgifterna med status.</li>'
-     . '<li><b>Arbetsuppgiften</b>: instruktioner, ritningar och etiketter, och för en mall statusen i varje projekt.</li>'
-     . '<li><b>Logg</b>: vem som gjort vad, dag för dag.</li></ul>'
+     . '<li><b>Arbetsuppgiften</b>: instruktioner, ritningar och etiketter, och för en mall statusen i varje projekt.</li></ul>'
      . '<p>Laptopen uppdateras av sig själv när någon ändrar något. Den ändrar ingenting själv: arbetet markeras i Montrika Go och allt annat ändras i admin.</p>',
      '<ul><li><b>The overview</b>: how far each project has come, and a red box with what is blocked and why.</li>'
      . '<li><b>Find in work tasks</b>: type a word to see the tasks where it appears in the name, the instructions or the labels.</li>'
      . '<li><b>The project</b>: the folders and work tasks with status.</li>'
-     . '<li><b>The work task</b>: instructions, drawings and labels, and for a template the status in each project.</li>'
-     . '<li><b>Log</b>: who did what, day by day.</li></ul>'
+     . '<li><b>The work task</b>: instructions, drawings and labels, and for a template the status in each project.</li></ul>'
      . '<p>The laptop updates by itself when someone changes something. It changes nothing itself: work is marked in Montrika Go and everything else is changed in admin.</p>'],
     ['Hur skriver jag ut etiketter?', 'How do I print labels?',
      '<ul><li>En arbetsuppgift: öppna den och välj <b>Skriv ut</b>.</li>'
