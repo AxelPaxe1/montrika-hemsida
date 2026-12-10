@@ -228,3 +228,42 @@ h2.manual-part { margin-top: 64px; padding-top: 16px; border-top: 3px solid var(
 @media (max-width: 800px) {
   .manual-parts { grid-template-columns: 1fr; }
 }
+
+/* Mitt konto (konto.php): rutor som på framsidan. Installationen i ordning, servern först och tydligast. */
+.account .eyebrow { margin-bottom: 10px; }
+.acc-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 28px 0 40px; }
+.acc-facts div { background: var(--panel); padding: 16px 18px; min-width: 0; }
+.acc-facts span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.acc-facts b { display: block; margin-top: 6px; color: #fff; overflow-wrap: anywhere; }
+.acc-facts .mono { font-family: var(--mono); font-weight: 400; }
+.acc-facts .st-trial { color: var(--accent); }
+.acc-facts .st-licensed { color: var(--good); }
+.acc-facts .st-trial_expired, .acc-facts .st-license_expired { color: var(--bad); }
+.acc-block { background: var(--panel); border-top: 3px solid var(--accent); padding: 40px; }
+.doc .acc-block h2 { font-size: 32px; margin: 0; }
+.acc-lead { font-size: 18px; margin-top: 14px; max-width: 46em; }
+.acc-lead b { color: #fff; }
+.install-steps { list-style: none; padding: 0; margin: 32px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.doc .install-steps li { margin: 0; background: #0d0d0d; padding: 24px; border-top: 3px solid #444; }
+.install-steps li.first { background: #1f1c0d; border-top-color: var(--accent); }
+.install-steps span { display: block; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
+.install-steps > li > b { display: block; margin: 8px 0 10px; color: #fff; font-size: 22px; }
+.install-steps p b { color: #fff; }
+.acc-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.btn.big { min-height: 60px; padding: 14px 32px; font-size: 18px; }
+.acc-file { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.acc-warn { margin-top: 32px; padding: 20px 22px; border-left: 3px solid var(--accent); background: #000; }
+.acc-warn > b { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+.acc-warn ol { margin: 10px 0; padding-left: 22px; }
+.acc-warn li b { color: #fff; }
+.acc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.acc-card { background: var(--panel); padding: 32px; }
+.acc-card .tag { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.acc-card h3 { font-size: 22px; margin: 10px 0; }
+.acc-card p { margin-bottom: 20px; }
+.acc-card .link { color: #fff; }
+@media (max-width: 800px) {
+  .acc-facts { grid-template-columns: 1fr 1fr; }
+  .install-steps, .acc-cards { grid-template-columns: 1fr; }
+  .acc-block, .acc-card { padding: 28px 20px; }
+}

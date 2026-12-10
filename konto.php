@@ -138,46 +138,76 @@ if ($account) {
     page_start(tr('Mitt konto', 'My account'), $EN);
     $status = account_status($account);
     $licensed = !empty($account['license_until']);
-    $rows = [
-        [tr('Företag', 'Company'), h($account['company'])],
-        [tr('Kontaktperson', 'Contact'), h($account['name'])],
-        [tr('E-post', 'Email'), h($account['email'])],
-        [tr('Status', 'Status'), '<b>' . h(STATUS_NAMES[$status][$EN ? 1 : 0]) . '</b>'],
-        $licensed ? [tr('Licensen gäller till', 'Licence valid until'), h($account['license_until'])]
-                  : [tr('Provperioden slutar', 'Trial ends'), h($account['trial_end'])],
+    $M = $EN ? '?lang=en' : '';
+
+    // Överst: företaget och läget i rutor (samma känsla som framsidan)
+    $facts = [
+        [tr('Status', 'Status'), '<b class="st-' . h($status) . '">' . h(STATUS_NAMES[$status][$EN ? 1 : 0]) . '</b>'],
+        $licensed ? [tr('Licensen gäller till', 'Licence valid until'), '<b class="mono">' . h($account['license_until']) . '</b>']
+                  : [tr('Provperioden slutar', 'Trial ends'), '<b class="mono">' . h($account['trial_end']) . '</b>'],
+        [tr('Kontaktperson', 'Contact'), '<b>' . h($account['name']) . '</b>'],
+        [tr('E-post', 'Email'), '<b>' . h($account['email']) . '</b>'],
     ];
     if ($account['plan'] !== '') {
-        $rows[] = [tr('Paket', 'Plan'), h($account['plan'])];
+        $facts[] = [tr('Paket', 'Plan'), '<b>' . h($account['plan']) . '</b>'];
     }
-    echo '<h1>' . tr('Mitt konto', 'My account') . '</h1><table class="facts">';
-    foreach ($rows as $r) {
-        echo "<tr><th>{$r[0]}</th><td>{$r[1]}</td></tr>";
+    echo '<span class="eyebrow">' . tr('Mitt konto', 'My account') . '</span><h1>' . h($account['company']) . '</h1><div class="acc-facts">';
+    foreach ($facts as $f) {
+        echo "<div><span>{$f[0]}</span>{$f[1]}</div>";
     }
-    echo '</table>';
+    echo '</div>';
 
-    echo '<h2>' . tr('Manual', 'Manual') . '</h2><p>' . tr('Hur man gör allt i Montrika, steg för steg.', 'How to do everything in Montrika, step by step.')
-        . '</p><p><a class="btn outline" href="manual.php' . ($EN ? '?lang=en' : '') . '">' . tr('Öppna manualen', 'Open the manual') . '</a></p>';
-
-    echo '<h2>' . tr('Ladda ned Montrika', 'Download Montrika') . '</h2>';
+    // Ladda ned och installera: ordningen (servern först) och Windows varningar ska vara omöjliga att missa
+    echo '<section class="acc-block"><h2>' . tr('Ladda ned och installera', 'Download and install') . '</h2>';
     $url = setting('download_url');
     if ($url !== '') {
-        echo '<p><a class="btn" href="' . h($url) . '">' . tr('Ladda ned Montrika för Windows', 'Download Montrika for Windows') . '</a></p>'
-            . '<ol><li>' . tr('Installera på datorn som ska vara server och välj att den ska vara server.', 'Install on the computer that will be the server and choose to make it the server.') . '</li>'
-            . '<li>' . tr('Logga in och lägg upp arbetsuppgifterna i admin.', 'Log in and add the work tasks in admin.') . '</li>'
-            . '<li>' . tr('Anslut mobilerna med QR-koden under "Anslut Montrika Go".', 'Connect the phones with the QR code under "Connect Montrika Go".') . '</li></ol>';
+        echo '<p class="acc-lead">' . tr('Montrika har <b>en server</b> där all data sparas. Laptoparna vid maskinerna och mobilerna ansluter till servern. Installera i den här ordningen:',
+                'Montrika has <b>one server</b> where all data is stored. The laptops at the machines and the phones connect to the server. Install in this order:') . '</p>'
+            . '<ol class="install-steps">'
+            . '<li class="first"><span>01</span><b>' . tr('Servern först', 'The server first') . '</b><p>'
+            . tr('Ladda ned och installera på <b>datorn som ska vara server</b>: den som alltid är påslagen, inloggad i Windows och kopplad till företagets nätverk. Välj <b>Servern</b> på sidan "Vilken dator är det här?" i installationen.',
+                 'Download and install on <b>the computer that will be the server</b>: the one that is always on, signed in to Windows and connected to the company network. Choose <b>The server</b> on the page "Which computer is this?" in the installer.') . '</p></li>'
+            . '<li><span>02</span><b>' . tr('Sedan laptoparna', 'Then the laptops') . '</b><p>'
+            . tr('Installera på varje laptop vid maskinerna och välj <b>Laptop vid maskinerna</b>. Skriv serverns adress när installationen frågar. Den står i Montrika på servern under <b>Anslut Montrika Go</b>.',
+                 'Install on each laptop at the machines and choose <b>Laptop at the machines</b>. Enter the server address when the installer asks. It is shown in Montrika on the server under <b>Connect Montrika Go</b>.') . '</p></li>'
+            . '<li><span>03</span><b>' . tr('Sist mobilerna', 'Finally the phones') . '</b><p>'
+            . tr('Välj <b>Anslut Montrika Go</b> i Montrika och skanna QR-koden med mobilens kamera. Mobilen ska vara i samma nätverk som servern.',
+                 'Choose <b>Connect Montrika Go</b> in Montrika and scan the QR code with the phone camera. The phone must be on the same network as the server.') . '</p></li>'
+            . '</ol>'
+            . '<div class="acc-download"><a class="btn big" href="' . h($url) . '">' . tr('Ladda ned Montrika för Windows', 'Download Montrika for Windows') . '</a>'
+            . '<span class="acc-file">' . h(basename((string) parse_url($url, PHP_URL_PATH))) . '</span></div>'
+            . '<div class="acc-warn"><b>' . tr('Windows varnar för filen', 'Windows warns about the file') . '</b><p>'
+            . tr('Installationsfilen är inte signerad än, därför varnar Edge och Windows. Gör så här:', 'The installer is not signed yet, so Edge and Windows show warnings. Do this:') . '</p><ol>'
+            . '<li>' . tr('I Edge: öppna nedladdningarna med <b>Ctrl+J</b>, klicka på <b>…</b> vid filen och välj <b>Behåll</b>. Välj sedan <b>Visa mer</b> och <b>Behåll ändå</b>.',
+                          'In Edge: open the downloads with <b>Ctrl+J</b>, click <b>…</b> next to the file and choose <b>Keep</b>. Then choose <b>Show more</b> and <b>Keep anyway</b>.') . '</li>'
+            . '<li>' . tr('Kör filen. Visar Windows "Windows skyddade datorn": välj <b>Mer information</b> och <b>Kör ändå</b>.',
+                          'Run the file. If Windows shows "Windows protected your PC": choose <b>More info</b> and <b>Run anyway</b>.') . '</li>'
+            . '<li>' . tr('På servern: frågar Windows brandvägg om Montrika får använda nätverket, välj <b>Tillåt</b> för privata nätverk eller domännätverk. Annars når laptoparna och mobilerna inte servern.',
+                          'On the server: if Windows Firewall asks whether Montrika may use the network, choose <b>Allow</b> for private or domain networks. Otherwise the laptops and phones cannot reach the server.') . '</li>'
+            . '</ol><p>' . tr('Går filen inte att köra alls stoppar troligen er IT program som inte är signerade. Be dem om hjälp.',
+                              'If the file cannot be run at all, your IT department probably blocks unsigned programs. Ask them for help.') . '</p></div>';
     } else {
-        echo '<p>' . tr('Nedladdningen är inte öppen än. Vi mejlar dig när den finns.', 'The download is not open yet. We will email you when it is.') . '</p>';
+        echo '<p class="acc-lead">' . tr('Nedladdningen är inte öppen än. Vi mejlar dig när den finns.', 'The download is not open yet. We will email you when it is.') . '</p>';
     }
+    echo '</section>';
 
-    echo '<h2>' . tr('Licens', 'Licence') . '</h2><p>';
+    // Manualen och licensen bredvid varandra
+    echo '<div class="acc-cards"><section class="acc-card"><span class="tag">' . tr('Manual', 'Manual') . '</span>'
+        . '<h3>' . tr('Hur man gör allt i Montrika', 'How to do everything in Montrika') . '</h3>'
+        . '<p>' . tr('Del 1 sätter upp Montrika steg för steg. Del 2 svarar på frågor om admin, laptoparna och mobilen.',
+                     'Part 1 sets up Montrika step by step. Part 2 answers questions about admin, the laptops and the phone.') . '</p>'
+        . '<a class="link" href="manual.php' . $M . '">' . tr('Öppna manualen', 'Open the manual') . '</a></section>'
+        . '<section class="acc-card"><span class="tag">' . tr('Licens', 'Licence') . '</span>';
     if ($licensed) {
-        echo tr('Ni har en licens till och med ' . h($account['license_until']) . '. Licenskoden ligger på IT-sidan i Montrika. Vill ni förlänga eller byta paket, mejla <a href="mailto:info@montrika.se">info@montrika.se</a>.',
-                'You have a licence until ' . h($account['license_until']) . '. The licence code is on the IT page in Montrika. To renew or change plan, email <a href="mailto:info@montrika.se">info@montrika.se</a>.');
+        echo '<h3>' . tr('Licens till ' . h($account['license_until']), 'Licence until ' . h($account['license_until'])) . '</h3><p>'
+            . tr('Licenskoden ligger på IT-sidan i Montrika. Vill ni förlänga eller byta paket, mejla <a href="mailto:info@montrika.se">info@montrika.se</a>.',
+                 'The licence code is on the IT page in Montrika. To renew or change plan, email <a href="mailto:info@montrika.se">info@montrika.se</a>.') . '</p>';
     } else {
-        echo tr('Provperioden är ' . TRIAL_DAYS . ' dagar med allt. Vill ni fortsätta efter det, mejla <a href="mailto:info@montrika.se">info@montrika.se</a> så skickar vi en faktura och en licenskod som ni lägger in på IT-sidan i Montrika.',
-                'The trial is ' . TRIAL_DAYS . ' days with everything included. To continue after that, email <a href="mailto:info@montrika.se">info@montrika.se</a> and we will send an invoice and a licence code that you enter on the IT page in Montrika.');
+        echo '<h3>' . tr(TRIAL_DAYS . ' dagars provperiod', TRIAL_DAYS . '-day trial') . '</h3><p>'
+            . tr('Allt ingår under provperioden. Vill ni fortsätta efter det, mejla <a href="mailto:info@montrika.se">info@montrika.se</a> så skickar vi en faktura och en licenskod som ni lägger in på IT-sidan i Montrika.',
+                 'Everything is included during the trial. To continue after that, email <a href="mailto:info@montrika.se">info@montrika.se</a> and we will send an invoice and a licence code that you enter on the IT page in Montrika.') . '</p>';
     }
-    echo '</p>';
+    echo '</section></div>';
 
     echo '<form method="post" action="konto.php" class="inline">' . $LANG_FIELD
         . '<input type="hidden" name="action" value="logout"><input type="hidden" name="csrf" value="' . h(csrf_token()) . '">'

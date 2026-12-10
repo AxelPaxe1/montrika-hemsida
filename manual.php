@@ -30,17 +30,21 @@ $SETUP = [
    . '<li>Label printers, only if you want to print labels.</li></ul>'
    . '<p>Montrika runs entirely in your own network. No data is sent to us or to anyone else.</p>'],
 
-  ['Installera servern', 'Install the server',
-   '<ol><li>Ladda ned Montrika under Mitt konto och kör filen på datorn som ska vara server.</li>'
-   . '<li>Kryssa i <b>Kör Montrika-servern i bakgrunden när jag loggar in (nås från mobilen)</b>.</li>'
-   . '<li>Frågar Windows brandvägg om Montrika får använda nätverket: tillåt det för privata nätverk (eller domännätverk).</li></ol>'
-   . '<p>Servern startar när någon loggar in i Windows på den datorn, så låt datorn vara inloggad.</p>'
-   . '<p>Visar Windows "Windows skyddade datorn"? Installationsfilen är inte signerad än. Välj <b>Mer information</b> och <b>Kör ändå</b>, eller be er IT om hjälp.</p>',
-   '<ol><li>Download Montrika under My account and run the file on the computer that will be the server.</li>'
-   . '<li>Tick <b>Run the Montrika server in the background when I log in (reachable from the phone)</b>.</li>'
-   . '<li>If Windows Firewall asks whether Montrika may use the network, allow it for private (or domain) networks.</li></ol>'
-   . '<p>The server starts when someone logs in to Windows on that computer, so keep the computer logged in.</p>'
-   . '<p>Does Windows show "Windows protected your PC"? The installer is not signed yet. Choose <b>More info</b> and <b>Run anyway</b>, or ask your IT department.</p>'],
+  ['Installera servern (först)', 'Install the server (first)',
+   '<p>Gör det här på <b>datorn som ska vara server</b>, och gör det <b>först</b>, före laptoparna. Servern ska alltid vara påslagen, inloggad i Windows och kopplad till företagets nätverk. All data sparas på den.</p>'
+   . '<ol><li>Ladda ned Montrika under Mitt konto på den datorn.</li>'
+   . '<li>Edge varnar för filen, eftersom den inte är signerad än. Öppna nedladdningarna med <b>Ctrl+J</b>, klicka på <b>…</b> vid filen och välj <b>Behåll</b>, sedan <b>Visa mer</b> och <b>Behåll ändå</b>.</li>'
+   . '<li>Kör filen. Visar Windows "Windows skyddade datorn": välj <b>Mer information</b> och <b>Kör ändå</b>.</li>'
+   . '<li>På sidan <b>Vilken dator är det här?</b>: välj <b>Servern: all data sparas här</b>.</li>'
+   . '<li>Frågar Windows brandvägg om Montrika får använda nätverket: välj <b>Tillåt</b> för privata nätverk eller domännätverk. Annars når laptoparna och mobilerna inte servern.</li></ol>'
+   . '<p>Servern startar när någon loggar in i Windows på datorn. Stängs datorn av eller loggas ut når ingen Montrika. Går filen inte att köra alls stoppar troligen er IT program som inte är signerade: be dem om hjälp.</p>',
+   '<p>Do this on <b>the computer that will be the server</b>, and do it <b>first</b>, before the laptops. The server must always be on, signed in to Windows and connected to the company network. All data is stored on it.</p>'
+   . '<ol><li>Download Montrika under My account on that computer.</li>'
+   . '<li>Edge warns about the file, because it is not signed yet. Open the downloads with <b>Ctrl+J</b>, click <b>…</b> next to the file and choose <b>Keep</b>, then <b>Show more</b> and <b>Keep anyway</b>.</li>'
+   . '<li>Run the file. If Windows shows "Windows protected your PC": choose <b>More info</b> and <b>Run anyway</b>.</li>'
+   . '<li>On the page <b>Which computer is this?</b>: choose <b>The server: all data is stored here</b>.</li>'
+   . '<li>If Windows Firewall asks whether Montrika may use the network: choose <b>Allow</b> for private or domain networks. Otherwise the laptops and phones cannot reach the server.</li></ol>'
+   . '<p>The server starts when someone signs in to Windows on the computer. If the computer is turned off or signed out, nobody can reach Montrika. If the file cannot be run at all, your IT department probably blocks unsigned programs: ask them for help.</p>'],
 
   ['Skapa ditt adminkonto', 'Create your admin account',
    '<p>Öppna Montrika på servern. Första gången visas <b>Skapa adminkonto</b>: skriv ditt namn, din mejladress och ett lösenord på minst 10 tecken. Du kommer direkt till admin.</p>'
@@ -77,18 +81,20 @@ $SETUP = [
    . '<p>If you change the template later, all machines created from it change. See Part 2 for the details.</p>'],
 
   ['Installera laptoparna vid maskinerna', 'Install the laptops at the machines',
-   '<ol><li>Installera Montrika på laptopen (utan att kryssa i servern i bakgrunden).</li>'
-   . '<li>Ta reda på serverns adress: välj <b>Anslut Montrika Go</b> i admin på servern. Adressen ser ut som <code>http://192.168.1.50:8000</code>.</li>'
-   . '<li>Högerklicka på genvägen Montrika på laptopen, välj <b>Egenskaper</b> och lägg till <code> --server http://192.168.1.50:8000</code> (med er adress) sist i <b>Mål</b>.</li>'
-   . '<li>Starta Montrika med genvägen en gång. Adressen sparas, så sedan kan genvägen ändras tillbaka.</li>'
-   . '<li>Logga in med <b>Företag</b> och företagets lösenord.</li>'
-   . '<li>Ska laptopen skriva ut etiketter: anslut skrivaren med USB och installera Windows-drivrutinen. Fliken <b>Skrivare</b> visar om Montrika hittar den.</li></ol>',
-   '<ol><li>Install Montrika on the laptop (without ticking the background server).</li>'
-   . '<li>Find the server\'s address: choose <b>Connect Montrika Go</b> in admin on the server. The address looks like <code>http://192.168.1.50:8000</code>.</li>'
-   . '<li>Right-click the Montrika shortcut on the laptop, choose <b>Properties</b> and add <code> --server http://192.168.1.50:8000</code> (with your address) at the end of <b>Target</b>.</li>'
-   . '<li>Start Montrika with the shortcut once. The address is saved, so the shortcut can then be changed back.</li>'
-   . '<li>Log in with <b>Company</b> and the company password.</li>'
-   . '<li>If the laptop will print labels: connect the printer with USB and install the Windows driver. The <b>Printers</b> tab shows whether Montrika finds it.</li></ol>'],
+   '<ol><li>Servern ska vara installerad och igång (steg 2).</li>'
+   . '<li>Ta reda på serverns adress: öppna Montrika på servern och välj <b>Anslut Montrika Go</b>. Under QR-koden står <b>Adress för laptoparna</b>, till exempel <code>http://192.168.1.50:8000</code>.</li>'
+   . '<li>Ladda ned och kör installationsfilen på laptopen (samma varningar från Windows som i steg 2).</li>'
+   . '<li>På sidan <b>Vilken dator är det här?</b>: välj <b>Laptop vid maskinerna</b>. Skriv serverns adress på nästa sida.</li>'
+   . '<li>Montrika startar och ansluter till servern. Logga in med <b>Företag</b> och företagets lösenord.</li>'
+   . '<li>Ska laptopen skriva ut etiketter: anslut skrivaren med USB och installera Windows-drivrutinen. Fliken <b>Skrivare</b> visar om Montrika hittar den.</li></ol>'
+   . '<p>Har servern fått en ny adress? Kör installationsfilen igen på laptopen och skriv den nya adressen.</p>',
+   '<ol><li>The server must be installed and running (step 2).</li>'
+   . '<li>Find the server address: open Montrika on the server and choose <b>Connect Montrika Go</b>. Below the QR code is the <b>Address for the laptops</b>, for example <code>http://192.168.1.50:8000</code>.</li>'
+   . '<li>Download and run the installer on the laptop (the same Windows warnings as in step 2).</li>'
+   . '<li>On the page <b>Which computer is this?</b>: choose <b>Laptop at the machines</b>. Enter the server address on the next page.</li>'
+   . '<li>Montrika starts and connects to the server. Log in with <b>Company</b> and the company password.</li>'
+   . '<li>If the laptop will print labels: connect the printer with USB and install the Windows driver. The <b>Printers</b> tab shows whether Montrika finds it.</li></ol>'
+   . '<p>Has the server got a new address? Run the installer again on the laptop and enter the new address.</p>'],
 
   ['Anslut mobilerna', 'Connect the phones',
    '<ol><li>Välj <b>Anslut Montrika Go</b> i admin eller på en laptop. En QR-kod visas.</li>'
