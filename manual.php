@@ -22,11 +22,11 @@ if (empty($_SESSION['account_id'])) {
 $SETUP = [
   ['Det här behöver ni', 'What you need',
    '<ul><li>En Windows-dator (10 eller 11) som är på medan ni arbetar. Den blir <b>servern</b>: där sparas all data.</li>'
-   . '<li>Datorer vid maskinerna (laptops) och mobiler, i samma nätverk som servern.</li>'
+   . '<li>Datorer på arbetsplatsen (laptops) och mobiler, i samma nätverk som servern.</li>'
    . '<li>Etikettskrivare, bara om ni vill skriva ut etiketter.</li></ul>'
    . '<p>Montrika körs helt i ert eget nätverk. Ingen data skickas till oss eller till någon annan.</p>',
    '<ul><li>A Windows computer (10 or 11) that is on while you work. It becomes the <b>server</b>: all data is stored there.</li>'
-   . '<li>Computers at the machines (laptops) and phones, on the same network as the server.</li>'
+   . '<li>Computers at the workplace (laptops) and phones, on the same network as the server.</li>'
    . '<li>Label printers, only if you want to print labels.</li></ul>'
    . '<p>Montrika runs entirely in your own network. No data is sent to us or to anyone else.</p>'],
 
@@ -34,14 +34,14 @@ $SETUP = [
    '<p>Gör det här på <b>datorn som ska vara server</b>, och gör det <b>först</b>, före laptoparna. Servern ska alltid vara påslagen, inloggad i Windows och kopplad till företagets nätverk. All data sparas på den.</p>'
    . '<ol><li>Ladda ned Montrika under Mitt konto på den datorn.</li>'
    . '<li>Edge varnar för filen, eftersom den inte är signerad än. Öppna nedladdningarna med <b>Ctrl+J</b>, klicka på <b>…</b> vid filen och välj <b>Behåll</b>, sedan <b>Visa mer</b> och <b>Behåll ändå</b>.</li>'
-   . '<li>Kör filen. Visar Windows "Windows skyddade datorn": välj <b>Mer information</b> och <b>Kör ändå</b>.</li>'
+   . '<li>Kör filen. Visar Windows "Windows har skyddat datorn": tryck på <b>Kör ändå</b> (syns knappen inte, tryck först på <b>Mer information</b>).</li>'
    . '<li>På sidan <b>Vilken dator är det här?</b>: välj <b>Servern: all data sparas här</b>.</li>'
    . '<li>Frågar Windows brandvägg om Montrika får använda nätverket: välj <b>Tillåt</b> för privata nätverk eller domännätverk. Annars når laptoparna och mobilerna inte servern.</li></ol>'
    . '<p>Servern startar när någon loggar in i Windows på datorn. Stängs datorn av eller loggas ut når ingen Montrika. Går filen inte att köra alls stoppar troligen er IT program som inte är signerade: be dem om hjälp.</p>',
    '<p>Do this on <b>the computer that will be the server</b>, and do it <b>first</b>, before the laptops. The server must always be on, signed in to Windows and connected to the company network. All data is stored on it.</p>'
    . '<ol><li>Download Montrika under My account on that computer.</li>'
    . '<li>Edge warns about the file, because it is not signed yet. Open the downloads with <b>Ctrl+J</b>, click <b>…</b> next to the file and choose <b>Keep</b>, then <b>Show more</b> and <b>Keep anyway</b>.</li>'
-   . '<li>Run the file. If Windows shows "Windows protected your PC": choose <b>More info</b> and <b>Run anyway</b>.</li>'
+   . '<li>Run the file. If Windows shows "Windows protected your PC": click <b>Run anyway</b> (if the button is not there, click <b>More info</b> first).</li>'
    . '<li>On the page <b>Which computer is this?</b>: choose <b>The server: all data is stored here</b>.</li>'
    . '<li>If Windows Firewall asks whether Montrika may use the network: choose <b>Allow</b> for private or domain networks. Otherwise the laptops and phones cannot reach the server.</li></ol>'
    . '<p>The server starts when someone signs in to Windows on the computer. If the computer is turned off or signed out, nobody can reach Montrika. If the file cannot be run at all, your IT department probably blocks unsigned programs: ask them for help.</p>'],
@@ -53,9 +53,9 @@ $SETUP = [
    . '<p>The first admin account can only be created on the server, and only once.</p>'],
 
   ['Sätt företagets namn och lösenord', 'Set the company name and password',
-   '<p>Välj <b>Företagets lösenord</b> överst i admin. Skriv företagets namn och ett lösenord. Laptoparna vid maskinerna loggar in med <b>Företag</b> och det lösenordet, och namnet visas överst på dem.</p>'
+   '<p>Välj <b>Företagets lösenord</b> överst i admin. Skriv företagets namn och ett lösenord. Laptoparna på arbetsplatsen loggar in med <b>Företag</b> och det lösenordet, och namnet visas överst på dem.</p>'
    . '<p>Namnet måste vara detsamma som i er licens, när ni köper en.</p>',
-   '<p>Choose <b>Company password</b> at the top of admin. Enter the company name and a password. The laptops at the machines log in with <b>Company</b> and that password, and the name is shown at the top.</p>'
+   '<p>Choose <b>Company password</b> at the top of admin. Enter the company name and a password. The laptops at the workplace log in with <b>Company</b> and that password, and the name is shown at the top.</p>'
    . '<p>The name must match your licence, when you buy one.</p>'],
 
   ['Skapa konton åt de anställda', 'Create accounts for the employees',
@@ -66,35 +66,37 @@ $SETUP = [
    . '<ul><li><b>Employee</b>: logs in to Montrika Go on the phone and marks their work.</li>'
    . '<li><b>Supervisor</b> and <b>Admin</b>: can also log in to admin and change everything.</li></ul>'],
 
-  ['Lägg upp maskinerna och arbetsuppgifterna', 'Add the machines and work tasks',
-   '<ol><li>Välj <b>Ny mall</b> och ge den maskintypens namn. En mall är det som är lika på alla maskiner av typen.</li>'
+  ['Lägg upp projekten och arbetsuppgifterna', 'Add the projects and work tasks',
+   '<ol><li>Välj <b>Ny mall</b> och ge den ett namn. En mall är det som är lika i alla projekt av samma sort.</li>'
    . '<li>Öppna mallen och lägg till mappar med <b>Ny mapp</b>, och arbetsuppgifter i mapparna med <b>Ny arbetsuppgift</b>. Enter sparar och öppnar nästa rad, så du kan skriva många i rad.</li>'
    . '<li>Dubbelklicka på en arbetsuppgift för att skriva instruktioner, koppla ritningar och lägga in etiketter.</li>'
    . '<li>Lägg in ritningarna: välj <b>Ritningspärm</b> och lägg in PDF-filen.</li>'
-   . '<li>Skapa maskinerna: <b>Ny maskin</b> och <b>Utgå från mall</b>. Allt i mallen följer med.</li></ol>'
-   . '<p>Ändrar du mallen senare ändras alla maskiner som skapats från den. Se Del 2 för detaljerna.</p>',
-   '<ol><li>Choose <b>New template</b> and give it the machine type\'s name. A template is what is the same on all machines of that type.</li>'
+   . '<li>Skapa projekten: <b>Nytt projekt</b> och <b>Utgå från mall</b>. Allt i mallen följer med.</li></ol>'
+   . '<p>Ändrar du mallen senare ändras alla projekt som skapats från den. Se Del 2 för detaljerna.</p>',
+   '<ol><li>Choose <b>New template</b> and give it a name. A template is what is the same in all projects of the same kind.</li>'
    . '<li>Open the template and add folders with <b>New folder</b>, and work tasks in the folders with <b>New work task</b>. Enter saves and opens the next row, so you can type many in a row.</li>'
    . '<li>Double-click a work task to write instructions, link drawings and add labels.</li>'
    . '<li>Add the drawings: choose <b>Drawing binder</b> and add the PDF file.</li>'
-   . '<li>Create the machines: <b>New machine</b> and <b>Start from template</b>. Everything in the template comes along.</li></ol>'
-   . '<p>If you change the template later, all machines created from it change. See Part 2 for the details.</p>'],
+   . '<li>Create the projects: <b>New project</b> and <b>Start from template</b>. Everything in the template comes along.</li></ol>'
+   . '<p>If you change the template later, all projects created from it change. See Part 2 for the details.</p>'],
 
-  ['Installera laptoparna vid maskinerna', 'Install the laptops at the machines',
+  ['Installera laptoparna på arbetsplatsen', 'Install the laptops at the workplace',
    '<ol><li>Servern ska vara installerad och igång (steg 2).</li>'
    . '<li>Ta reda på serverns adress: öppna Montrika på servern och välj <b>Anslut Montrika Go</b>. Under QR-koden står <b>Adress för laptoparna</b>, till exempel <code>http://192.168.1.50:8000</code>.</li>'
    . '<li>Ladda ned och kör installationsfilen på laptopen (samma varningar från Windows som i steg 2).</li>'
-   . '<li>På sidan <b>Vilken dator är det här?</b>: välj <b>Laptop vid maskinerna</b>. Skriv serverns adress på nästa sida.</li>'
+   . '<li>På sidan <b>Vilken dator är det här?</b>: välj <b>Laptop på arbetsplatsen</b>. Skriv serverns adress på nästa sida.</li>'
    . '<li>Montrika startar och ansluter till servern. Logga in med <b>Företag</b> och företagets lösenord.</li>'
    . '<li>Ska laptopen skriva ut etiketter: anslut skrivaren med USB och installera Windows-drivrutinen. Fliken <b>Skrivare</b> visar om Montrika hittar den.</li></ol>'
-   . '<p>Har servern fått en ny adress? Kör installationsfilen igen på laptopen och skriv den nya adressen.</p>',
+   . '<p>Har servern fått en ny adress? Kör installationsfilen igen på laptopen och skriv den nya adressen.</p>'
+   . '<p>Valde du fel i installationen? Ingen fara: kör installationsfilen igen och välj rätt. Ingen data tas bort. Hittar en laptop ingen server kan du också trycka på <b>Gör den här datorn till servern</b> eller rätta adressen direkt i Montrika.</p>',
    '<ol><li>The server must be installed and running (step 2).</li>'
    . '<li>Find the server address: open Montrika on the server and choose <b>Connect Montrika Go</b>. Below the QR code is the <b>Address for the laptops</b>, for example <code>http://192.168.1.50:8000</code>.</li>'
    . '<li>Download and run the installer on the laptop (the same Windows warnings as in step 2).</li>'
-   . '<li>On the page <b>Which computer is this?</b>: choose <b>Laptop at the machines</b>. Enter the server address on the next page.</li>'
+   . '<li>On the page <b>Which computer is this?</b>: choose <b>Laptop at the workplace</b>. Enter the server address on the next page.</li>'
    . '<li>Montrika starts and connects to the server. Log in with <b>Company</b> and the company password.</li>'
    . '<li>If the laptop will print labels: connect the printer with USB and install the Windows driver. The <b>Printers</b> tab shows whether Montrika finds it.</li></ol>'
-   . '<p>Has the server got a new address? Run the installer again on the laptop and enter the new address.</p>'],
+   . '<p>Has the server got a new address? Run the installer again on the laptop and enter the new address.</p>'
+   . '<p>Chose wrong in the installer? No problem: run the installer again and choose correctly. No data is deleted. If a laptop finds no server, you can also press <b>Make this computer the server</b> or correct the address directly in Montrika.</p>'],
 
   ['Anslut mobilerna', 'Connect the phones',
    '<ol><li>Välj <b>Anslut Montrika Go</b> i admin eller på en laptop. En QR-kod visas.</li>'
@@ -119,59 +121,59 @@ $SETUP = [
 $USE = [
   ['I admin', 'In admin', [
     ['Hur hittar jag runt i admin?', 'How do I find my way around admin?',
-     '<p>Admin fungerar som utforskaren i Windows: maskiner och mallar, sedan mappar, sedan arbetsuppgifter. Dubbelklicka för att öppna, ← eller Backspace för att gå upp, högerklicka för <b>Egenskaper</b>, <b>Byt namn</b>, <b>Kopiera</b>, <b>Klistra in</b> och <b>Ta bort</b>. Varje maskin, mapp och uppgift visar hur långt arbetet har kommit.</p>',
-     '<p>Admin works like File Explorer in Windows: machines and templates, then folders, then work tasks. Double-click to open, ← or Backspace to go up, right-click for <b>Properties</b>, <b>Change name</b>, <b>Copy</b>, <b>Paste</b> and <b>Delete</b>. Each machine, folder and task shows how far the work has come.</p>'],
+     '<p>Admin fungerar som utforskaren i Windows: projekt och mallar, sedan mappar, sedan arbetsuppgifter. Dubbelklicka för att öppna, ← eller Backspace för att gå upp, högerklicka för <b>Egenskaper</b>, <b>Byt namn</b>, <b>Kopiera</b>, <b>Klistra in</b> och <b>Ta bort</b>. Varje projekt, mapp och uppgift visar hur långt arbetet har kommit.</p>',
+     '<p>Admin works like File Explorer in Windows: projects and templates, then folders, then work tasks. Double-click to open, ← or Backspace to go up, right-click for <b>Properties</b>, <b>Change name</b>, <b>Copy</b>, <b>Paste</b> and <b>Delete</b>. Each project, folder and task shows how far the work has come.</p>'],
     ['Hur fungerar mallar?', 'How do templates work?',
-     '<p>Ändrar du mallen ändras alla maskiner som skapats från den: nya uppgifter läggs till, ändrade ändras och borttagna tas bort. Status och kommentarer på maskinerna rörs aldrig. Det du ändrar direkt på en maskin förs inte tillbaka till mallen.</p>'
-     . '<p>En maskin kan sparas som mall: högerklicka och välj <b>Spara som mall</b>.</p>',
-     '<p>When you change the template, all machines created from it change: new tasks are added, changed ones are changed and deleted ones are removed. Status and comments on the machines are never touched. What you change directly on a machine is not copied back to the template.</p>'
-     . '<p>A machine can be saved as a template: right-click and choose <b>Save as template</b>.</p>'],
+     '<p>Ändrar du mallen ändras alla projekt som skapats från den: nya uppgifter läggs till, ändrade ändras och borttagna tas bort. Status och kommentarer i projekten rörs aldrig. Det du ändrar direkt i ett projekt förs inte tillbaka till mallen.</p>'
+     . '<p>Ett projekt kan sparas som mall: högerklicka och välj <b>Spara som mall</b>.</p>',
+     '<p>When you change the template, all projects created from it change: new tasks are added, changed ones are changed and deleted ones are removed. Status and comments in the projects are never touched. What you change directly in a project is not copied back to the template.</p>'
+     . '<p>A project can be saved as a template: right-click and choose <b>Save as template</b>.</p>'],
     ['Hur flyttar, kopierar och ångrar jag?', 'How do I move, copy and undo?',
-     '<ul><li>Dra arbetsuppgifter och mappar till en annan mapp, eller till maskinens namn i sökvägen överst.</li>'
+     '<ul><li>Dra arbetsuppgifter och mappar till en annan mapp, eller till projektets namn i sökvägen överst.</li>'
      . '<li>Markera flera med Ctrl- eller Skift-klick, Ctrl+A, eller genom att dra en ruta runt dem.</li>'
-     . '<li>Ctrl+C och Ctrl+V kopierar och klistrar in, också till en annan maskin.</li>'
-     . '<li>Ctrl+Z ångrar (inte för hela maskiner och mallar). Ångra försvinner när sidan laddas om.</li>'
+     . '<li>Ctrl+C och Ctrl+V kopierar och klistrar in, också till ett annat projekt.</li>'
+     . '<li>Ctrl+Z ångrar (inte för hela projekt och mallar). Ångra försvinner när sidan laddas om.</li>'
      . '<li>F2 byter namn, Delete tar bort.</li></ul>',
-     '<ul><li>Drag work tasks and folders to another folder, or to the machine name in the path at the top.</li>'
+     '<ul><li>Drag work tasks and folders to another folder, or to the project name in the path at the top.</li>'
      . '<li>Select several with Ctrl- or Shift-click, Ctrl+A, or by dragging a box around them.</li>'
-     . '<li>Ctrl+C and Ctrl+V copy and paste, also to another machine.</li>'
-     . '<li>Ctrl+Z undoes (not for whole machines and templates). Undo is lost when the page is reloaded.</li>'
+     . '<li>Ctrl+C and Ctrl+V copy and paste, also to another project.</li>'
+     . '<li>Ctrl+Z undoes (not for whole projects and templates). Undo is lost when the page is reloaded.</li>'
      . '<li>F2 changes the name, Delete deletes.</li></ul>'],
     ['Hur kopplar jag ritningar till en arbetsuppgift?', 'How do I link drawings to a work task?',
-     '<p>Öppna arbetsuppgiftens Egenskaper och välj <b>Välj sidor ur ritningspärmen</b>. Klicka på sidorna som hör till uppgiften. Du kan också lägga till egna bilder (PNG eller JPG). Ritningspärmen tar PDF-filer på högst 100 MB, och maskiner från en mall använder mallens pärm.</p>',
-     '<p>Open the work task\'s Properties and choose <b>Choose pages from the drawing binder</b>. Click the pages that belong to the task. You can also add your own images (PNG or JPG). The drawing binder takes PDF files of at most 100 MB, and machines from a template use the template\'s binder.</p>'],
+     '<p>Öppna arbetsuppgiftens Egenskaper och välj <b>Välj sidor ur ritningspärmen</b>. Klicka på sidorna som hör till uppgiften. Du kan också lägga till egna bilder (PNG eller JPG). Ritningspärmen tar PDF-filer på högst 100 MB, och projekt från en mall använder mallens pärm.</p>',
+     '<p>Open the work task\'s Properties and choose <b>Choose pages from the drawing binder</b>. Click the pages that belong to the task. You can also add your own images (PNG or JPG). The drawing binder takes PDF files of at most 100 MB, and projects from a template use the template\'s binder.</p>'],
     ['Hur lägger jag in etiketter på en arbetsuppgift?', 'How do I add labels to a work task?',
      '<p>Öppna arbetsuppgiftens Egenskaper och kryssa i <b>Arbetsuppgiften har etiketter</b>. Välj typ och tejpbredd eller rulle, och skriv texten: en rad är en etikett. Förhandsvisningen visar hur etiketterna blir. Du kan också lägga till bilder som visar var etiketten ska sitta.</p>'
      . '<p>Etiketternas text och mått ändras bara i admin, aldrig på laptopen.</p>',
      '<p>Open the work task\'s Properties and tick <b>The work task has labels</b>. Choose the type and the tape width or roll, and write the text: one line is one label. The preview shows how the labels will look. You can also add images showing where the label goes.</p>'
      . '<p>The labels\' text and size are only changed in admin, never on the laptop.</p>'],
     ['Kan jag importera etiketter från en fil?', 'Can I import labels from a file?',
-     '<p>Ja. Välj <b>Importera</b> på maskinen eller i en mapp. Montrika läser CSV, TXT och Excel (.xlsx), och filer från DYMO ID. Du ser först vad som händer och godkänner sedan. Med <b>Exportera</b> får du alla etiketter som en CSV-fil.</p>',
-     '<p>Yes. Choose <b>Import</b> on the machine or in a folder. Montrika reads CSV, TXT and Excel (.xlsx), and files from DYMO ID. You first see what will happen and then approve. <b>Export</b> gives you all labels as a CSV file.</p>'],
+     '<p>Ja. Välj <b>Importera</b> i projektet eller i en mapp. Montrika läser CSV, TXT och Excel (.xlsx), och filer från DYMO ID. Du ser först vad som händer och godkänner sedan. Med <b>Exportera</b> får du alla etiketter som en CSV-fil.</p>',
+     '<p>Yes. Choose <b>Import</b> in the project or in a folder. Montrika reads CSV, TXT and Excel (.xlsx), and files from DYMO ID. You first see what will happen and then approve. <b>Export</b> gives you all labels as a CSV file.</p>'],
   ]],
 
-  ['Vid maskinen (laptopen)', 'At the machine (the laptop)', [
+  ['På arbetsplatsen (laptopen)', 'At the workplace (the laptop)', [
     ['Vad visar laptopen?', 'What does the laptop show?',
-     '<ul><li><b>Översikten</b>: hur långt varje maskin har kommit, och en röd ruta med det som är blockerat och varför.</li>'
+     '<ul><li><b>Översikten</b>: hur långt varje projekt har kommit, och en röd ruta med det som är blockerat och varför.</li>'
      . '<li><b>Sök i arbetsuppgifter</b>: skriv ett ord, så visas uppgifterna där det finns i namnet, instruktionerna eller etiketterna.</li>'
-     . '<li><b>Maskinen</b>: mapparna och arbetsuppgifterna med status.</li>'
-     . '<li><b>Arbetsuppgiften</b>: instruktioner, ritningar och etiketter, och för en mall statusen på varje maskin.</li>'
+     . '<li><b>Projektet</b>: mapparna och arbetsuppgifterna med status.</li>'
+     . '<li><b>Arbetsuppgiften</b>: instruktioner, ritningar och etiketter, och för en mall statusen i varje projekt.</li>'
      . '<li><b>Logg</b>: vem som gjort vad, dag för dag.</li></ul>'
      . '<p>Laptopen uppdateras av sig själv när någon ändrar något. Den ändrar ingenting själv: arbetet markeras i Montrika Go och allt annat ändras i admin.</p>',
-     '<ul><li><b>The overview</b>: how far each machine has come, and a red box with what is blocked and why.</li>'
+     '<ul><li><b>The overview</b>: how far each project has come, and a red box with what is blocked and why.</li>'
      . '<li><b>Find in work tasks</b>: type a word to see the tasks where it appears in the name, the instructions or the labels.</li>'
-     . '<li><b>The machine</b>: the folders and work tasks with status.</li>'
-     . '<li><b>The work task</b>: instructions, drawings and labels, and for a template the status on each machine.</li>'
+     . '<li><b>The project</b>: the folders and work tasks with status.</li>'
+     . '<li><b>The work task</b>: instructions, drawings and labels, and for a template the status in each project.</li>'
      . '<li><b>Log</b>: who did what, day by day.</li></ul>'
      . '<p>The laptop updates by itself when someone changes something. It changes nothing itself: work is marked in Montrika Go and everything else is changed in admin.</p>'],
     ['Hur skriver jag ut etiketter?', 'How do I print labels?',
      '<ul><li>En arbetsuppgift: öppna den och välj <b>Skriv ut</b>.</li>'
      . '<li>Flera: välj <b>Skriv ut hela mappen</b>, eller välj flera arbetsuppgifter i mappen.</li>'
-     . '<li>En etikett som inte hör till någon uppgift: <b>Tillfällig etikett</b> på maskinens sida. Den sparas inte.</li></ul>'
+     . '<li>En etikett som inte hör till någon uppgift: <b>Tillfällig etikett</b> på projektets sida. Den sparas inte.</li></ul>'
      . '<p>Förhandsvisningen visar etiketterna; kryssa ur dem du inte vill ha. Etiketter med olika tejpbredd eller rulle skrivs ut var för sig. Utskriften sker på skrivaren som sitter i laptopen.</p>',
      '<ul><li>One work task: open it and choose <b>Print</b>.</li>'
      . '<li>Several: choose <b>Print whole folder</b>, or select several work tasks in the folder.</li>'
-     . '<li>A label that belongs to no task: <b>Temporary label</b> on the machine page. It is not saved.</li></ul>'
+     . '<li>A label that belongs to no task: <b>Temporary label</b> on the project page. It is not saved.</li></ul>'
      . '<p>The preview shows the labels; untick the ones you do not want. Labels with different tape widths or rolls are printed separately. Printing happens on the printer connected to the laptop.</p>'],
     ['Vilka skrivare fungerar?', 'Which printers work?',
      '<p>Etikettskrivarna DYMO Rhino 6000+ (tejp) och cab EOS4 för Fleximark-märken (krympslang), anslutna med USB och med Windows-drivrutinen installerad. Saknas drivrutinen finns knappen <b>Hämta drivrutin</b> under fliken <b>Skrivare</b>.</p>',
@@ -183,10 +185,10 @@ $USE = [
 
   ['På mobilen (Montrika Go)', 'On the phone (Montrika Go)', [
     ['Hur markerar jag att något är klart?', 'How do I mark something as done?',
-     '<p>Under <b>Ritningar</b>: öppna maskinen och mappen, och kryssa i rutan vid arbetsuppgiften. Den sparas direkt som Klar.</p>'
-     . '<p>Under <b>Profil</b> och <b>Logga arbete</b>: välj mall, mapp och arbetsuppgift, kryssa i maskinerna och välj status. Så markeras samma uppgift på flera maskiner på en gång.</p>',
-     '<p>Under <b>Drawings</b>: open the machine and the folder, and tick the box by the work task. It is saved at once as Done.</p>'
-     . '<p>Under <b>Profile</b> and <b>Log work</b>: choose template, folder and work task, tick the machines and choose a status. This marks the same task on several machines at once.</p>'],
+     '<p>Under <b>Ritningar</b>: öppna projektet och mappen, och kryssa i rutan vid arbetsuppgiften. Den sparas direkt som Klar.</p>'
+     . '<p>Under <b>Profil</b> och <b>Logga arbete</b>: välj mall, mapp och arbetsuppgift, kryssa i projekten och välj status. Så markeras samma uppgift i flera projekt på en gång.</p>',
+     '<p>Under <b>Drawings</b>: open the project and the folder, and tick the box by the work task. It is saved at once as Done.</p>'
+     . '<p>Under <b>Profile</b> and <b>Log work</b>: choose template, folder and work task, tick the projects and choose a status. This marks the same task in several projects at once.</p>'],
     ['Hur säger jag att något är blockerat?', 'How do I report that something is blocked?',
      '<p>Välj status <b>Blockerad</b> och skriv varför, till exempel att en del saknas. Orsaken måste fyllas i. Den syns direkt i den röda rutan på laptoparnas översikt. Vid <b>Pågår</b> kan du skriva en kommentar om du vill.</p>',
      '<p>Choose the status <b>Blocked</b> and write why, for example that a part is missing. The reason is required. It shows at once in the red box on the laptops\' overview. With <b>In progress</b> you can write a comment if you like.</p>'],
@@ -243,7 +245,7 @@ echo '<div class="manual-parts">'
     . '<a href="#del-1"><span>' . $T('Del 1', 'Part 1') . '</span><b>' . $T('Sätt upp Montrika', 'Set up Montrika') . '</b>'
     . $T('Från installation till att allt är igång. Görs en gång, i ordning.', 'From installation until everything is running. Done once, in order.') . '</a>'
     . '<a href="#del-2"><span>' . $T('Del 2', 'Part 2') . '</span><b>' . $T('Använda Montrika', 'Using Montrika') . '</b>'
-    . $T('Frågor och svar om vardagen: i admin, vid maskinen och på mobilen.', 'Questions and answers about everyday use: in admin, at the machine and on the phone.') . '</a>'
+    . $T('Frågor och svar om vardagen: i admin, på arbetsplatsen och på mobilen.', 'Questions and answers about everyday use: in admin, at the workplace and on the phone.') . '</a>'
     . '</div>';
 
 // Del 1: alla steg utfällda, numrerade

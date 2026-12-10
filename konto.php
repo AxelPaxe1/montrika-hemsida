@@ -161,27 +161,29 @@ if ($account) {
     echo '<section class="acc-block"><h2>' . tr('Ladda ned och installera', 'Download and install') . '</h2>';
     $url = setting('download_url');
     if ($url !== '') {
-        echo '<p class="acc-lead">' . tr('Montrika har <b>en server</b> där all data sparas. Laptoparna vid maskinerna och mobilerna ansluter till servern. Installera i den här ordningen:',
-                'Montrika has <b>one server</b> where all data is stored. The laptops at the machines and the phones connect to the server. Install in this order:') . '</p>'
+        echo '<p class="acc-lead">' . tr('Montrika har <b>en server</b> där all data sparas. Laptoparna på arbetsplatsen och mobilerna ansluter till servern. Installera i den här ordningen:',
+                'Montrika has <b>one server</b> where all data is stored. The laptops at the workplace and the phones connect to the server. Install in this order:') . '</p>'
             . '<ol class="install-steps">'
             . '<li class="first"><span>01</span><b>' . tr('Servern först', 'The server first') . '</b><p>'
             . tr('Ladda ned och installera på <b>datorn som ska vara server</b>: den som alltid är påslagen, inloggad i Windows och kopplad till företagets nätverk. Välj <b>Servern</b> på sidan "Vilken dator är det här?" i installationen.',
                  'Download and install on <b>the computer that will be the server</b>: the one that is always on, signed in to Windows and connected to the company network. Choose <b>The server</b> on the page "Which computer is this?" in the installer.') . '</p></li>'
             . '<li><span>02</span><b>' . tr('Sedan laptoparna', 'Then the laptops') . '</b><p>'
-            . tr('Installera på varje laptop vid maskinerna och välj <b>Laptop vid maskinerna</b>. Skriv serverns adress när installationen frågar. Den står i Montrika på servern under <b>Anslut Montrika Go</b>.',
-                 'Install on each laptop at the machines and choose <b>Laptop at the machines</b>. Enter the server address when the installer asks. It is shown in Montrika on the server under <b>Connect Montrika Go</b>.') . '</p></li>'
+            . tr('Installera på varje laptop på arbetsplatsen och välj <b>Laptop på arbetsplatsen</b>. Skriv serverns adress när installationen frågar. Den står i Montrika på servern under <b>Anslut Montrika Go</b>.',
+                 'Install on each laptop at the workplace and choose <b>Laptop at the workplace</b>. Enter the server address when the installer asks. It is shown in Montrika on the server under <b>Connect Montrika Go</b>.') . '</p></li>'
             . '<li><span>03</span><b>' . tr('Sist mobilerna', 'Finally the phones') . '</b><p>'
             . tr('Välj <b>Anslut Montrika Go</b> i Montrika och skanna QR-koden med mobilens kamera. Mobilen ska vara i samma nätverk som servern.',
                  'Choose <b>Connect Montrika Go</b> in Montrika and scan the QR code with the phone camera. The phone must be on the same network as the server.') . '</p></li>'
             . '</ol>'
+            . '<p>' . tr('Valde du fel i installationen? Ingen fara: kör installationsfilen igen och välj rätt. Ingen data tas bort.',
+                         'Chose wrong in the installer? No problem: run the installer again and choose correctly. No data is deleted.') . '</p>'
             . '<div class="acc-download"><a class="btn big" href="' . h($url) . '">' . tr('Ladda ned Montrika för Windows', 'Download Montrika for Windows') . '</a>'
             . '<span class="acc-file">' . h(basename((string) parse_url($url, PHP_URL_PATH))) . '</span></div>'
             . '<div class="acc-warn"><b>' . tr('Windows varnar för filen', 'Windows warns about the file') . '</b><p>'
             . tr('Installationsfilen är inte signerad än, därför varnar Edge och Windows. Gör så här:', 'The installer is not signed yet, so Edge and Windows show warnings. Do this:') . '</p><ol>'
             . '<li>' . tr('I Edge: öppna nedladdningarna med <b>Ctrl+J</b>, klicka på <b>…</b> vid filen och välj <b>Behåll</b>. Välj sedan <b>Visa mer</b> och <b>Behåll ändå</b>.',
                           'In Edge: open the downloads with <b>Ctrl+J</b>, click <b>…</b> next to the file and choose <b>Keep</b>. Then choose <b>Show more</b> and <b>Keep anyway</b>.') . '</li>'
-            . '<li>' . tr('Kör filen. Visar Windows "Windows skyddade datorn": välj <b>Mer information</b> och <b>Kör ändå</b>.',
-                          'Run the file. If Windows shows "Windows protected your PC": choose <b>More info</b> and <b>Run anyway</b>.') . '</li>'
+            . '<li>' . tr('Kör filen. Visar Windows "Windows har skyddat datorn": tryck på <b>Kör ändå</b> (syns knappen inte, tryck först på <b>Mer information</b>).',
+                          'Run the file. If Windows shows "Windows protected your PC": click <b>Run anyway</b> (if the button is not there, click <b>More info</b> first).') . '</li>'
             . '<li>' . tr('På servern: frågar Windows brandvägg om Montrika får använda nätverket, välj <b>Tillåt</b> för privata nätverk eller domännätverk. Annars når laptoparna och mobilerna inte servern.',
                           'On the server: if Windows Firewall asks whether Montrika may use the network, choose <b>Allow</b> for private or domain networks. Otherwise the laptops and phones cannot reach the server.') . '</li>'
             . '</ol><p>' . tr('Går filen inte att köra alls stoppar troligen er IT program som inte är signerade. Be dem om hjälp.',
