@@ -131,6 +131,9 @@ $USE = [
      . '<p>Ett projekt kan sparas som mall: högerklicka och välj <b>Spara som mall</b>.</p>',
      '<p>When you change the template, all projects created from it change: new tasks are added, changed ones are changed and deleted ones are removed. Status and comments in the projects are never touched. What you change directly in a project is not copied back to the template.</p>'
      . '<p>A project can be saved as a template: right-click and choose <b>Save as template</b>.</p>'],
+    ['Vad gör jag med ett färdigt projekt?', 'What do I do with a finished project?',
+     '<p>Högerklicka på projektet och välj <b>Arkivera</b>. Projektet försvinner från laptopen och från Montrika Go, men allt finns kvar: arbetsuppgifter, status, kommentarer och ritningar. Bara admin ser det, under <b>Arkiverade projekt</b> längst ned i admin, till exempel inför service. Ändringar i mallen förs inte över till ett arkiverat projekt. Högerklicka och välj <b>Ta ur arkivet</b> för att ta tillbaka det.</p>',
+     '<p>Right-click the project and choose <b>Archive</b>. The project disappears from the laptop and from Montrika Go, but everything is kept: work tasks, status, comments and drawings. Only admin sees it, under <b>Archived projects</b> at the bottom of admin, for example before service. Changes to the template are not applied to an archived project. Right-click and choose <b>Restore from archive</b> to bring it back.</p>'],
     ['Hur flyttar, kopierar och ångrar jag?', 'How do I move, copy and undo?',
      '<ul><li>Dra arbetsuppgifter och mappar till en annan mapp, eller till projektets namn i sökvägen överst.</li>'
      . '<li>Markera flera med Ctrl- eller Skift-klick, Ctrl+A, eller genom att dra en ruta runt dem.</li>'
