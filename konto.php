@@ -139,7 +139,21 @@ function send_verify($a, $token) {
         . "The link is valid for " . VERIFY_DAYS . " days.\n\n"
         . "Did not create an account on montrika.se? Then you can ignore this email.\n\n"
         . "Montrika\n");
-    return send_mail($a['email'], tr('Bekräfta din e-postadress', 'Confirm your email address'), $body);
+    $small = 'style="margin:22px 0 0;font-size:13px;line-height:1.6;color:#999999"';
+    $html = mail_html($EN,
+        tr('Ett klick kvar: bekräfta din e-postadress och starta provperioden.', 'One click left: confirm your email address and start your trial.'),
+        tr('Bekräfta e-post', 'Confirm email'),
+        tr('Bekräfta din e-postadress', 'Confirm your email address'),
+        '<p style="margin:0 0 14px">' . h(tr("Hej {$a['name']}!", "Hi {$a['name']}!")) . '</p>'
+        . '<p style="margin:0">' . h(tr('Klicka på knappen för att bekräfta din e-postadress och starta provperioden i Montrika.',
+                                        'Click the button to confirm your email address and start your Montrika trial.')) . '</p>',
+        [tr('Bekräfta e-postadressen', 'Confirm email address'), $link],
+        "<p $small>" . h(tr('Länken gäller i ' . VERIFY_DAYS . ' dagar. Fungerar inte knappen? Kopiera länken till webbläsaren:',
+                            'The link is valid for ' . VERIFY_DAYS . ' days. Button not working? Copy the link into your browser:'))
+        . '<br><a href="' . h($link) . '" style="color:#ffffff;word-break:break-all">' . h($link) . '</a></p>'
+        . "<p $small>" . h(tr('Har du inte skapat något konto på montrika.se? Då kan du strunta i mejlet.',
+                              'Did not create an account on montrika.se? Then you can ignore this email.')) . '</p>');
+    return send_mail($a['email'], tr('Bekräfta din e-postadress', 'Confirm your email address'), $body, '', $html);
 }
 
 // Mejl 2, när adressen är bekräftad: välkommen till provperioden.
@@ -165,7 +179,32 @@ function send_welcome($a) {
         . "Want to continue after the trial? Reply to this email and we will send an invoice and a licence code.\n\n"
         . "Questions? Reply to this email and we will help.\n\n"
         . "Kind regards\nMontrika\n");
-    return send_mail($a['email'], tr('Välkommen till Montrika', 'Welcome to Montrika'), $body);
+    // Tre steg som på Mitt konto: gula nummer, vit rubrik, grå text
+    $manual = SITE_URL . "/manual.php$q";
+    $steps = '';
+    foreach ([
+        [tr('Ladda ned', 'Download'), h(tr('Installationsfilen finns under Mitt konto.', 'The installer is under My account.'))],
+        [tr('Servern först', 'The server first'), h(tr('Installera på servern, sedan på laptoparna. Mitt konto visar ordningen.',
+                                                       'Install on the server, then on the laptops. My account shows the order.'))],
+        [tr('Följ manualen', 'Follow the manual'), h(tr('Manualen visar steg för steg hur du sätter upp allt.', 'The manual shows step by step how to set everything up.'))
+            . ' <a href="' . h($manual) . '" style="color:#ffffff;font-weight:700">' . h(tr('Öppna manualen', 'Open the manual')) . '</a>'],
+    ] as $i => $s) {
+        $steps .= '<tr><td valign="top" width="40" style="padding:14px 0;border-top:1px solid #333333;font-family:Consolas,Menlo,monospace;font-size:15px;font-weight:700;color:#ffc400">0' . ($i + 1) . '</td>'
+            . '<td style="padding:14px 0;border-top:1px solid #333333"><b style="color:#ffffff">' . h($s[0]) . '</b><br>' . $s[1] . '</td></tr>';
+    }
+    $html = mail_html($EN,
+        tr("Provperioden för {$a['company']} har startat och gäller till {$a['trial_end']}.", "The trial for {$a['company']} has started and runs until {$a['trial_end']}."),
+        tr('Provperioden har startat', 'Your trial has started'),
+        tr('Välkommen till Montrika', 'Welcome to Montrika'),
+        '<p style="margin:0 0 14px">' . h(tr("Hej {$a['name']}!", "Hi {$a['name']}!")) . '</p>'
+        . '<p style="margin:0">' . h(tr("Provperioden för {$a['company']} har startat och gäller till", "The trial for {$a['company']} has started and runs until"))
+        . ' <b style="color:#ffffff">' . h($a['trial_end']) . '</b>. ' . h(tr('Allt ingår.', 'Everything is included.')) . '</p>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#cccccc">'
+        . $steps . '</table>',
+        [tr('Gå till Mitt konto', 'Go to My account'), SITE_URL . "/konto.php$q"],
+        '<p style="margin:22px 0 0">' . h(tr('Vill ni fortsätta efter provperioden? Svara på det här mejlet, så skickar vi en faktura och en licenskod. Har du frågor? Svara på mejlet, så hjälper vi till.',
+                                            'Want to continue after the trial? Reply to this email and we will send an invoice and a licence code. Questions? Reply to this email and we will help.')) . '</p>');
+    return send_mail($a['email'], tr('Välkommen till Montrika', 'Welcome to Montrika'), $body, '', $html);
 }
 
 // Länken i bekräftelsemejlet: bekräftar adressen, startar provperioden och loggar in. Returnerar ett felmeddelande annars.

@@ -264,8 +264,9 @@ function smtp_send($conn, $command, $code) {
     smtp_expect($conn, $code);
 }
 
-// Skickar ett textmejl. $to och $reply_to måste vara kontrollerade adresser (inga radbrytningar). Ger true om det gick.
-function send_mail($to, $subject, $body, $reply_to = '') {
+// Skickar ett mejl. $to och $reply_to måste vara kontrollerade adresser (inga radbrytningar). Ger true om det gick.
+// Med $html (se mail_html) får mejlet två versioner: mejlprogrammet visar HTML, eller texten om det inte kan.
+function send_mail($to, $subject, $body, $reply_to = '', $html = '') {
     $password = setting('password');
     if ($password === '') {
         error_log('montrika: inget SMTP-lösenord i inställningsfilen, inget mejl skickat');
@@ -278,11 +279,18 @@ function send_mail($to, $subject, $body, $reply_to = '') {
         . "To: <$to>\r\n"
         . ($reply_to ? "Reply-To: $reply_to\r\n" : '')
         . 'Subject: =?UTF-8?B?' . base64_encode($subject) . "?=\r\n"
-        . "MIME-Version: 1.0\r\n"
-        . "Content-Type: text/plain; charset=UTF-8\r\n"
-        . "Content-Transfer-Encoding: 8bit\r\n"
-        . "\r\n"
-        . str_replace("\n", "\r\n", str_replace("\r\n", "\n", $body));
+        . "MIME-Version: 1.0\r\n";
+    $text = str_replace("\n", "\r\n", str_replace("\r\n", "\n", $body));
+    if ($html === '') {
+        $message .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $text;
+    } else {
+        // HTML-delen i base64: SMTP tillåter högst 998 tecken per rad, och då kan inga rader bli för långa
+        $boundary = 'montrika-' . bin2hex(random_bytes(8));
+        $message .= "Content-Type: multipart/alternative; boundary=\"$boundary\"\r\n\r\n"
+            . "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n$text\r\n"
+            . "--$boundary\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode($html)) . "--$boundary--";
+    }
     $message = preg_replace('/^\./m', '..', $message);  // en rad med bara punkt skulle avsluta mejlet i förtid
 
     $conn = @stream_socket_client("tcp://$host:$port", $errno, $errstr, 15);
@@ -314,6 +322,45 @@ function send_mail($to, $subject, $body, $reply_to = '') {
         fclose($conn);
         return false;
     }
+}
+
+// ---------------------------------------------------------------------------
+// Mejl i framsidans stil: svart, gult, raka hörn, Arial. Tabeller och stil direkt på varje element, eftersom
+// mejlprogram (Outlook, Gmail) inte läser stilmallar. Loggan är en PNG på montrika.se (mejlprogram visar inte SVG);
+// visar mejlprogrammet inte bilder står namnet MONTRIKA ändå bredvid.
+//   $preheader: raden som syns efter ämnet i inkorgen. $body: färdig HTML (texter med h()). $button: [text, url] eller null.
+// ---------------------------------------------------------------------------
+function mail_html($en, $preheader, $eyebrow, $heading, $body, $button = null, $after = '') {
+    $font = 'font-family:Arial,Helvetica,sans-serif;';
+    $btn = $button
+        ? '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px"><tr><td style="background:#ffc400">'
+          . '<a href="' . h($button[1]) . '" style="display:inline-block;padding:15px 26px;' . $font . 'font-size:16px;font-weight:700;color:#000000;text-decoration:none">'
+          . h($button[0]) . ' &rarr;</a></td></tr></table>'
+        : '';
+    $footer = $en
+        ? 'You are receiving this email because an account was created on montrika.se with this address.'
+        : 'Du får det här mejlet för att ett konto skapades på montrika.se med den här adressen.';
+    return '<!doctype html><html lang="' . ($en ? 'en' : 'sv') . '"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">'
+        . '<title>' . h($heading) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#000000">'
+        . '<div style="display:none;max-height:0;overflow:hidden;color:#000000">' . h($preheader) . '</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000000"><tr><td align="center" style="padding:24px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;border:1px solid #333333">'
+        // Sidhuvudet: loggan och MONTRIKA som på framsidan
+        . '<tr><td style="padding:20px 32px;border-bottom:1px solid #333333">'
+        . '<a href="' . SITE_URL . '/" style="text-decoration:none"><img src="' . SITE_URL . '/mejl-logo.png" width="32" height="32" alt="" style="vertical-align:middle;border:0">'
+        . '<span style="' . $font . 'font-size:17px;font-weight:700;letter-spacing:3px;color:#ffffff;vertical-align:middle;padding-left:10px">MONTRIKA</span></a></td></tr>'
+        // Innehållet: liten gul etikett, rubrik, text och knapp
+        . '<tr><td style="padding:36px 32px 32px;' . $font . 'font-size:16px;line-height:1.6;color:#cccccc">'
+        . '<div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ffc400">' . h($eyebrow) . '</div>'
+        . '<h1 style="margin:10px 0 18px;font-size:30px;line-height:1.2;color:#ffffff">' . h($heading) . '</h1>'
+        . $body . $btn . $after . '</td></tr>'
+        // Sidfoten
+        . '<tr><td style="padding:22px 32px;border-top:1px solid #333333;' . $font . 'font-size:13px;line-height:1.6;color:#999999">'
+        . h($footer) . '<br><a href="mailto:info@montrika.se" style="color:#ffffff">info@montrika.se</a> &middot; '
+        . '<a href="' . SITE_URL . '/' . ($en ? 'en.html' : '') . '" style="color:#ffffff">montrika.se</a></td></tr>'
+        . '</table></td></tr></table></body></html>';
 }
 
 // ---------------------------------------------------------------------------
