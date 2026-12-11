@@ -15,6 +15,8 @@ const SMTP_HOST = 'websmtp.simply.com';
 const SMTP_PORT = 587;
 const TRIAL_DAYS = 60;                 // samma provperiod som i programmet (backend/licensing.py)
 const MIN_PASSWORD = 10;
+const SITE_URL = 'https://montrika.se';  // fast adress i länkarna i mejlen (inte HTTP_HOST, som besökaren kan förfalska)
+const VERIFY_DAYS = 7;                   // så länge länken i bekräftelsemejlet gäller
 
 // ---------------------------------------------------------------------------
 // Inställningar: en fil på webbhotellet som aldrig ligger i git (repot är offentligt)
@@ -102,6 +104,9 @@ function find_account($id) {
 // Kontots status räknas ut från datumen, så att den alltid stämmer med dagens datum.
 // Ändras i admin.php: licensens slutdatum, paket och provperiodens slut.
 function account_status($a) {
+    if (!is_verified($a)) {
+        return 'unverified';
+    }
     $today = date('Y-m-d');
     if (!empty($a['license_until'])) {
         return $a['license_until'] >= $today ? 'licensed' : 'license_expired';
@@ -109,7 +114,14 @@ function account_status($a) {
     return $a['trial_end'] >= $today ? 'trial' : 'trial_expired';
 }
 
+// E-postadressen är bekräftad när kontot inte väntar på en länk (verify_hash).
+// Konton skapade före bekräftelsen fanns saknar fältet och räknas som bekräftade.
+function is_verified($a) {
+    return empty($a['verify_hash']);
+}
+
 const STATUS_NAMES = [
+    'unverified' => ['Ej bekräftad e-post', 'Email not confirmed'],
     'trial' => ['Provperiod', 'Trial'],
     'trial_expired' => ['Provperioden är slut', 'Trial ended'],
     'licensed' => ['Licensierad', 'Licensed'],
